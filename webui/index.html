@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CryptoQuant Sim · 控制台</title>
+<style>
+:root{
+  --bg:#f4f6fa; --panel:#fff; --panel2:#fafbfd; --ink:#17212f; --muted:#6b7789;
+  --line:#e3e8f0; --brand:#1f4e79; --brand2:#2b6cb0; --up:#d32f2f; --down:#0f9d63;
+  --warn-bg:#fff6e5; --warn-ink:#9a5b00; --warn-line:#f3d9a4;
+  --ok-bg:#eaf7f1; --ok-ink:#0b7a4b; --shadow:0 1px 2px rgba(16,32,56,.05),0 8px 24px rgba(16,32,56,.05);
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#11161e; --panel:#1a212c; --panel2:#202936; --ink:#e8eef7; --muted:#9aa8bb;
+    --line:#2b3646; --brand:#7db3ef; --brand2:#5b9bea; --up:#ff6b6b; --down:#43c98d;
+    --warn-bg:#3a2d17; --warn-ink:#f5c46b; --warn-line:#6a4f22;
+    --ok-bg:#14362a; --ok-ink:#6ee0ac; --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25); }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+a{color:var(--brand2);text-decoration:none}
+button{font-family:inherit}
+.app{display:grid;grid-template-columns:236px 1fr;min-height:100vh}
+.side{background:var(--panel);border-right:1px solid var(--line);padding:22px 16px;display:flex;flex-direction:column;gap:6px;position:sticky;top:0;height:100vh;overflow:auto}
+.logo{font-size:17px;font-weight:700;letter-spacing:.2px;display:flex;align-items:center;gap:9px;margin-bottom:2px}
+.logo .dot{width:10px;height:10px;border-radius:3px;background:var(--brand2)}
+.logo small{display:block;font-size:11px;font-weight:400;color:var(--muted);letter-spacing:.6px}
+.nav{margin-top:18px;display:flex;flex-direction:column;gap:3px}
+.nav button{border:0;background:transparent;color:var(--muted);text-align:left;padding:9px 12px;border-radius:8px;cursor:pointer;font-size:13.5px;display:flex;gap:9px;align-items:center;width:100%}
+.nav button:hover{background:var(--panel2);color:var(--ink)}
+.nav button.on{background:rgba(43,108,176,.11);color:var(--brand2);font-weight:600}
+.nav .ico{width:16px;text-align:center;font-size:14px;opacity:.9}
+.side-foot{margin-top:auto;border-top:1px solid var(--line);padding-top:14px;font-size:11.5px;color:var(--muted)}
+.badge-safe{display:inline-block;background:var(--ok-bg);color:var(--ok-ink);border-radius:6px;padding:3px 8px;font-size:11px;font-weight:600;margin-bottom:8px}
+.main{padding:22px 28px 50px;max-width:1400px;width:100%}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:18px;flex-wrap:wrap}
+h1{font-size:21px;margin:0 0 4px}
+.sub{color:var(--muted);font-size:12.5px}
+.pill{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--panel);border-radius:20px;padding:5px 12px;font-size:11.5px;color:var(--muted)}
+.pill b{color:var(--ok-ink)}
+.live-dot{width:7px;height:7px;border-radius:50%;background:var(--down);display:inline-block}
+.live-dot.off{background:#b9c2cf}
+section{display:none}
+section.on{display:block}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;box-shadow:var(--shadow);margin-bottom:16px}
+.card h2{font-size:14.5px;margin:0 0 14px;display:flex;align-items:center;gap:8px}
+.card h2 .tag{font-size:11px;color:var(--muted);font-weight:400}
+.grid{display:grid;gap:14px}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:14px 15px;box-shadow:var(--shadow)}
+.kpi .lab{font-size:11.5px;color:var(--muted);margin-bottom:6px}
+.kpi .val{font-size:21px;font-weight:700;letter-spacing:-.4px;font-variant-numeric:tabular-nums}
+.kpi .hint{font-size:11px;color:var(--muted);margin-top:4px}
+.up{color:var(--up)!important}.down{color:var(--down)!important}
+.warn{background:var(--warn-bg);border:1px solid var(--warn-line);color:var(--warn-ink);border-radius:10px;padding:12px 15px;font-size:12.5px;margin-bottom:16px}
+.warn b{font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th{text-align:left;color:var(--muted);font-weight:600;font-size:11.5px;padding:8px 9px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:8px 9px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+tr:last-child td{border-bottom:0}
+tbody tr:hover{background:var(--panel2)}
+.scroll{max-height:390px;overflow:auto}
+.mono{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:11.5px}
+pre{background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:13px;overflow:auto;font:12px/1.7 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre-wrap;word-break:break-word;color:var(--ink)}
+.chip{display:inline-block;padding:2px 8px;border-radius:5px;font-size:11px;font-weight:600}
+.chip.LONG{background:rgba(211,47,47,.12);color:var(--up)}
+.chip.SHORT{background:rgba(15,157,99,.13);color:var(--down)}
+.chip.FLAT{background:rgba(107,119,137,.14);color:var(--muted)}
+.chip.PASS{background:var(--ok-bg);color:var(--ok-ink)}
+.chip.FAIL{background:rgba(211,47,47,.13);color:var(--up)}
+.chip.A{background:var(--ok-bg);color:var(--ok-ink)}
+.chip.B,.chip.C{background:rgba(43,108,176,.12);color:var(--brand2)}
+.chip.D{background:rgba(211,47,47,.12);color:var(--up)}
+.grade{min-width:30px;text-align:center}
+.btn{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:8px;padding:8px 14px;cursor:pointer;font-size:12.5px}
+.btn:hover{border-color:var(--brand2);color:var(--brand2)}
+.btn.primary{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:600}
+.btn.primary:hover{opacity:.9;color:#fff}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+input,select{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:12.5px;width:100%}
+label{font-size:11.5px;color:var(--muted);display:block;margin-bottom:5px}
+.field{margin-bottom:12px}
+.chart-wrap{position:relative}
+.chart-wrap svg{width:100%;height:auto;display:block}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--panel);border-radius:6px;padding:6px 9px;font-size:11px;white-space:nowrap;display:none;z-index:5}
+.legend{display:flex;gap:16px;font-size:11.5px;color:var(--muted);margin-bottom:6px;flex-wrap:wrap}
+.legend i{display:inline-block;width:10px;height:3px;border-radius:2px;vertical-align:middle;margin-right:5px}
+.flow{display:flex;gap:8px;flex-wrap:wrap;align-items:stretch}
+.flow .node{flex:1;min-width:130px;background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:11px}
+.flow .node b{display:block;font-size:12.5px;margin-bottom:4px}
+.flow .node span{font-size:11px;color:var(--muted);line-height:1.5;display:block}
+.flow .arrow{align-self:center;color:var(--muted);font-size:16px}
+.meta-row{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px dashed var(--line);font-size:12.5px;gap:12px}
+.meta-row:last-child{border-bottom:0}
+.meta-row span:first-child{color:var(--muted)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.tabs button{border:1px solid var(--line);background:var(--panel);border-radius:7px;padding:6px 11px;font-size:12px;cursor:pointer;color:var(--muted)}
+.tabs button.on{border-color:var(--brand2);color:var(--brand2);background:rgba(43,108,176,.08)}
+.muted{color:var(--muted)}
+.small{font-size:11.5px}
+.hr{height:1px;background:var(--line);margin:14px 0}
+.ok-banner{background:var(--ok-bg);color:var(--ok-ink);border-radius:10px;padding:14px 16px;font-weight:600;margin-bottom:16px;font-size:13px}
+.run-item{cursor:pointer}
+.run-item:hover{background:rgba(43,108,176,.06)}
+.lab-grid{display:grid;grid-template-columns:minmax(340px,430px) 1fr;gap:14px;align-items:start}
+.fcard{border:1px solid var(--line);border-radius:9px;padding:10px;margin-bottom:8px;background:var(--panel2)}
+.fcard .fh{display:flex;align-items:center;gap:8px;justify-content:space-between;cursor:pointer;font-size:12.5px}
+.fcard .fb{margin-top:9px;display:none}
+.fcard.open .fb{display:block}
+.fcard input{padding:5px 7px;font-size:11.5px}
+.frow{display:grid;grid-template-columns:1fr 90px;gap:8px;align-items:center;margin-bottom:6px}
+.frow label{margin:0;font-size:11px}
+.plan{display:flex;justify-content:space-between;gap:8px;padding:7px 9px;border:1px solid var(--line);border-radius:7px;margin-top:6px;font-size:11.5px;background:var(--panel2)}
+.mini{font-size:11px;color:var(--muted)}
+.lab-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.lab-head h2{margin:0}
+.strategy-meta{font-size:11.5px;color:var(--muted);line-height:1.6;margin-bottom:12px}
+.strategy-meta b{color:var(--ink)}
+.fdesc{font-size:11.5px;line-height:1.55;color:var(--muted);margin:0 0 6px}
+.fml{font:11px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:6px 8px;margin-bottom:9px;word-break:break-word;color:var(--ink)}
+.fparam{margin-bottom:7px}
+.fparam .mini{line-height:1.45;margin-top:2px}
+.manual-mask{position:fixed;inset:0;background:rgba(8,12,18,.62);z-index:50;display:flex;align-items:center;justify-content:center;padding:22px}
+.manual-box{background:var(--bg);width:min(1180px,100%);height:min(88vh,900px);border:1px solid var(--line);border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,.35);display:flex;flex-direction:column;overflow:hidden}
+.manual-head{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--panel);flex-wrap:wrap}
+.manual-head b{font-size:13.5px}
+.manual-head .sp{flex:1}
+.manual-frame{flex:1;width:100%;border:0;background:#fff}
+@media (prefers-color-scheme:dark){.manual-frame{background:#11161e}}
+@media(max-width:1000px){.lab-grid{grid-template-columns:1fr}}
+@media(max-width:1000px){.g4{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:760px){.app{grid-template-columns:1fr}.side{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line)}.nav{flex-direction:row;flex-wrap:wrap}.nav button{width:auto}.main{padding:16px}.g2,.g3,.g4{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="logo"><span class="dot"></span><div>CryptoQuant Sim<small>BTC / ETH · 15m QUANT LAB</small></div></div>
+    <div class="nav">
+      <button class="on" data-sec="overview"><span class="ico">▦</span>系统总览</button>
+      <button data-sec="lab"><span class="ico">⚗</span>策略实验室</button>
+      <button data-sec="run"><span class="ico">▶</span>运行回测</button>
+      <button data-sec="trades"><span class="ico">≡</span>交易与信号</button>
+      <button data-sec="accept"><span class="ico">✓</span>代码验收</button>
+      <button data-sec="data"><span class="ico">◈</span>数据源</button>
+      <button data-sec="docs"><span class="ico">▤</span>文档</button>
+    </div>
+    <div class="side-foot">
+      <span class="badge-safe">PAPER / SIGNAL-ONLY</span><br>
+      零真实下单 · 无账户 · 无密钥<br>
+      只读公开行情 GET<br>
+      <span id="footVer" class="mono"></span>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="top">
+      <div><h1>量化回测与实盘信号模拟控制台</h1>
+        <div class="sub">一套策略代码 · 一个撮合与成本模型 · 历史回测 / 实盘只读信号两种模式</div></div>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+        <span class="pill"><span id="liveDot" class="live-dot off"></span><span id="liveTxt">静态快照</span></span>
+        <span class="pill">安全扫描违规 <b id="viol">—</b></span>
+        <button class="btn" id="btnRefresh">刷新</button>
+      </div>
+    </div>
+
+    <!-- ============ 总览 ============ -->
+    <section id="overview" class="on">
+      <div id="synthWarn" class="warn" style="display:none"></div>
+      <div class="grid g4" id="kpis"></div>
+      <div class="card" style="margin-top:16px">
+        <h2>权益曲线与回撤 <span class="tag" id="eqTag"></span></h2>
+        <div class="legend"><span><i style="background:var(--brand2)"></i>账户权益 (USDT)</span>
+          <span><i style="background:var(--down)"></i>回撤幅度</span>
+          <span class="muted">鼠标悬停查看逐点数值</span></div>
+        <div class="chart-wrap" id="chartWrap">
+          <svg id="chart" viewBox="0 0 960 300" preserveAspectRatio="none"></svg>
+          <div class="tip" id="tip"></div>
+        </div>
+      </div>
+      <div class="grid g2">
+        <div class="card">
+          <h2>本次运行元信息</h2>
+          <div id="metaBox"></div>
+        </div>
+        <div class="card">
+          <h2>系统结构 <span class="tag">数据 → 引擎 → 策略 → 输出</span></h2>
+          <div class="flow">
+            <div class="node"><b>① 数据层</b><span>CSV / 合成 / 公开只读 K 线<br>质量校验 + 只吃收盘 bar</span></div>
+            <div class="arrow">→</div>
+            <div class="node"><b>② CoreLoop</b><span>BarView 物理裁剪<br>N 收盘出信号 / N+1 开盘成交</span></div>
+            <div class="arrow">→</div>
+            <div class="node"><b>③ 策略层</b><span>趋势 / 均值回归 / ATR 突破<br>多策略组合</span></div>
+            <div class="arrow">→</div>
+            <div class="node"><b>④ 产物</b><span>JSON / MD / HTML / CSV<br>信号流 · 验收报告</span></div>
+          </div>
+          <div class="hr"></div>
+          <div class="small muted">三层安全锁：全仓 AST 静态扫描 · 公开行情 GET 白名单 · 运行时 SafetyGuard + 审计日志。回测与 paper 共用同一撮合/成本模型，信号逐条一致。</div>
+        </div>
+      </div>
+      <div class="card">
+        <h2>快捷命令 <span class="tag">复制即可在项目根目录执行</span></h2>
+        <pre>python -m quantbt.cli backtest --config config/backtest.example.json
+python -m quantbt.cli paper --config config/paper.example.json --replay
+python -m quantbt.cli paper --config config/paper.example.json --live --max-bars 200
+python -m quantbt.cli validate --config config/backtest.example.json
+python scripts/run_acceptance.py
+python scripts/web_console.py --port 8765</pre>
+      </div>
+    </section>
+
+    <!-- ============ 策略实验室 ============ -->
+    <section id="lab">
+      <div class="lab-grid">
+        <div>
+          <div class="card">
+            <div class="lab-head">
+              <h2>① 策略 / 因子 / 系数 <span class="tag">参数改动即时生效，无需改代码</span></h2>
+              <button class="btn" id="labManual" title="查看每个因子、策略、系数的完整定义、公式与调参影响">📖 操作手册</button>
+            </div>
+            <div class="field"><label>策略</label><select id="labStrategy"></select></div>
+            <div id="labDoc" class="strategy-meta"></div>
+            <div id="labParams"></div>
+            <div id="labFactorWrap" style="display:none">
+              <div class="hr"></div>
+              <div style="font-size:12.5px;font-weight:600;margin-bottom:8px">因子库（勾选后可调周期、阈值与权重）</div>
+              <div id="labFactors"></div>
+            </div>
+          </div>
+          <div class="card">
+            <h2>② 成本 / 仓位系数</h2>
+            <div class="grid g2" id="labCost"></div>
+          </div>
+          <div class="card">
+            <h2>③ 数据 / 区间 / 研究选项</h2>
+            <div class="field"><label>数据 CSV（留空 = 合成数据）</label>
+              <input id="labData" value="data/real/BTC_ETH_15m_2025-01.csv"></div>
+            <div class="grid g2">
+              <div class="field"><label>标的（逗号分隔）</label><input id="labSymbols" value="BTC/USDT,ETH/USDT"></div>
+              <div class="field"><label>周期</label><select id="labInterval"></select></div>
+            </div>
+            <div class="grid g2">
+              <div class="field"><label>合成数据 bar 数</label><input id="labBars" type="number" value="2000" min="100" max="50000"></div>
+              <div class="field"><label>方案名称</label><input id="labLabel" placeholder="例：RSI+布林 低阈值"></div>
+            </div>
+            <div style="display:flex;gap:14px;flex-wrap:wrap;margin:4px 0 12px" class="small">
+              <label style="display:flex;gap:6px;align-items:center;margin:0"><input type="checkbox" id="labWf" style="width:auto">Walk-forward</label>
+              <label style="display:flex;gap:6px;align-items:center;margin:0"><input type="checkbox" id="labCs" style="width:auto">成本压力</label>
+            </div>
+            <div class="field"><label>参数网格 JSON（可选，如 {"fast":[8,16],"slow":[48]}）</label>
+              <input id="labGrid" placeholder='{"weight":[0.5,0.9]}'></div>
+          </div>
+        </div>
+
+        <div>
+          <div class="card">
+            <h2>运行与方案对比 <span class="tag" id="labModeTag"></span></h2>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button class="btn primary" id="labRun">运行当前方案</button>
+              <button class="btn" id="labAdd">加入对比清单</button>
+              <button class="btn" id="labRunAll">运行全部对比</button>
+              <button class="btn" id="labClear">清空结果</button>
+            </div>
+            <div id="labStatus" class="small muted" style="margin-top:10px"></div>
+            <div class="hr"></div>
+            <div class="small muted">对比清单 <b id="labPlanCount">0</b> 个方案（可先「加入对比清单」攒多个方案，再一键全部运行）</div>
+            <div id="labPlans"></div>
+          </div>
+          <div class="card">
+            <h2>对比结果 <span class="tag">同一份数据、同一套撮合模型，只变参数</span></h2>
+            <div class="scroll"><table><thead><tr><th>方案</th><th>配置摘要</th><th>总收益</th><th>夏普</th><th>最大回撤</th><th>交易</th><th>手续费</th><th>运行 ID</th></tr></thead>
+            <tbody id="labResults"></tbody></table></div>
+          </div>
+          <div class="card" id="labGridCard" style="display:none">
+            <h2>参数网格结果 <span class="tag" id="labGridTag"></span></h2>
+            <div class="scroll"><table><thead><tr><th>参数组合</th><th>总收益</th><th>夏普</th><th>最大回撤</th><th>交易</th></tr></thead>
+            <tbody id="labGridRows"></tbody></table></div>
+          </div>
+          <div class="card"><h2>最近一次运行日志 <span class="tag">可核对实际执行的 CLI 命令</span></h2>
+            <pre id="labLog" style="max-height:280px">尚未运行。</pre></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 运行回测 ============ -->
+    <section id="run">
+      <div class="grid g2">
+        <div class="card">
+          <h2>发起一次新回测 <span class="tag" id="runModeTag"></span></h2>
+          <div class="grid g2">
+            <div class="field"><label>策略</label><select id="fStrategy"></select></div>
+            <div class="field"><label>Bar 数量（15m / 标的）</label><input id="fBars" type="number" value="2000" min="100" max="50000"></div>
+          </div>
+          <div class="field"><label>多策略组合（可选，逗号分隔）</label><input id="fPortfolio" placeholder="例：ema_trend,atr_breakout"></div>
+          <div class="field"><label>真实数据 CSV（留空 = 合成数据，仅功能验证）</label><input id="fData" value="data/real/BTC_ETH_15m_2025-01.csv" placeholder="例：data/real/BTC_ETH_15m_2025-01.csv"></div>
+          <div style="display:flex;gap:16px;margin:6px 0 14px;flex-wrap:wrap" class="small">
+            <label style="display:flex;gap:6px;align-items:center;margin:0"><input type="checkbox" id="fWf" style="width:auto">Walk-forward 样本外</label>
+            <label style="display:flex;gap:6px;align-items:center;margin:0"><input type="checkbox" id="fCs" style="width:auto">成本压力测试</label>
+          </div>
+          <button class="btn primary" id="btnRun">运行回测</button>
+          <span id="runStatus" class="small muted" style="margin-left:10px"></span>
+          <div id="runLog" style="display:none;margin-top:14px"><pre id="runLogText"></pre></div>
+        </div>
+        <div class="card">
+          <h2>历史运行 <span class="tag">点击行切换查看</span></h2>
+          <div class="scroll"><table><thead><tr><th>运行 ID</th><th>模式</th><th>策略</th><th>Bars</th><th>交易</th><th>收益</th><th>数据</th></tr></thead>
+          <tbody id="runTable"></tbody></table></div>
+          <div class="hr"></div>
+          <div class="small muted">每次运行生成独立目录，含 result.json / report.md / report.html / trades.csv / signals.jsonl。</div>
+          <button class="btn" id="btnReport" style="margin-top:12px">打开当前运行 HTML 报告 ↗</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 交易与信号 ============ -->
+    <section id="trades">
+      <div class="grid g3" id="breakdown"></div>
+      <div class="card" style="margin-top:16px">
+        <h2>逐笔平仓交易 <span class="tag" id="tradeTag"></span></h2>
+        <div class="scroll"><table><thead><tr><th>标的</th><th>方向</th><th>入场 (UTC)</th><th>出场 (UTC)</th><th>入场价</th><th>出场价</th><th>数量</th><th>净盈亏</th><th>持仓 bar</th></tr></thead>
+        <tbody id="tradeTable"></tbody></table></div>
+      </div>
+      <div class="card">
+        <h2>信号流 <span class="tag" id="sigTag"></span></h2>
+        <div class="scroll"><table><thead><tr><th>时间 (UTC)</th><th>标的</th><th>方向</th><th>目标仓位</th><th>原因</th><th>策略</th></tr></thead>
+        <tbody id="sigTable"></tbody></table></div>
+      </div>
+    </section>
+
+    <!-- ============ 验收 ============ -->
+    <section id="accept">
+      <div id="acceptBanner"></div>
+      <div class="grid g4" id="acceptKpis"></div>
+      <div class="card" style="margin-top:16px">
+        <h2>PRD 逐条验收 <span class="tag">任一 P0 未达标即整体打回返工，修复后全量重跑</span></h2>
+        <div class="scroll"><table><thead><tr><th>ID</th><th>需求</th><th>优先级</th><th>结论</th><th>证据摘要</th></tr></thead>
+        <tbody id="checkTable"></tbody></table></div>
+      </div>
+      <div class="grid g2">
+        <div class="card"><h2>验收轮次历史</h2><div id="histBox"></div></div>
+        <div class="card"><h2>返工清单 <span class="tag">artifacts/rework_list.md</span></h2><pre id="reworkBox"></pre></div>
+      </div>
+    </section>
+
+    <!-- ============ 数据源 ============ -->
+    <section id="data">
+      <div id="realDataBox"></div>
+      <div class="card">
+        <h2>可靠回测数据源分级 <span class="tag">结论：官方归档打底 + 公开 REST 补最新</span></h2>
+        <table><thead><tr><th>等级</th><th>来源</th><th>覆盖</th><th>校验能力</th><th>用途</th><th>结论</th></tr></thead>
+        <tbody id="dsTable"></tbody></table>
+        <div class="hr"></div>
+        <div class="small muted">A 级之所以可靠：一手交易所原始 K 线、UTC 毫秒时间戳、15m 网格固定、文件级 SHA-256 可验证、任何人可复现同一份数据。D 级的问题不是精度低，而是无法证明它没被改过、没缺 bar、没混过其他交易所的价。</div>
+      </div>
+      <div class="grid g2">
+        <div class="card">
+          <h2>导入官方归档（已内置脚本）</h2>
+          <pre># 1. 先看会下载哪些文件（不联网）
+python scripts/import_binance_archive.py --symbol BTCUSDT \
+  --interval 15m --months 2025-01:2025-06 --dry-run
+
+# 2. 下载并逐月校验 SHA-256
+python scripts/import_binance_archive.py --symbol BTCUSDT \
+  --interval 15m --months 2025-01:2025-06 \
+  --out data/real/BTCUSDT_15m.csv
+
+# 3. 用真实数据回测
+python -m quantbt.cli backtest \
+  --config config/backtest.example.json \
+  --data-path data/real/BTCUSDT_15m.csv \
+  --strategy ema_trend -o artifacts/real_bt</pre>
+          <div class="small muted">脚本同时输出 *.manifest.json：每月 zip 的 SHA-256、行数、拒绝行数、估算缺口数、首末时间戳。把它和报告一起归档，结果才可复现。</div>
+        </div>
+        <div class="card">
+          <h2>系统要求的 CSV 契约</h2>
+          <table><thead><tr><th>列</th><th>必填</th><th>说明</th></tr></thead><tbody>
+          <tr><td class="mono">symbol</td><td>建议</td><td>BTC/USDT；有此列时按标的过滤</td></tr>
+          <tr><td class="mono">open_time</td><td>✅</td><td>epoch ms/s 或 ISO-8601（UTC），必须是 15m 网格起点</td></tr>
+          <tr><td class="mono">close_time</td><td>可选</td><td>缺省 = open_time + interval − 1</td></tr>
+          <tr><td class="mono">o/h/l/c/v</td><td>✅</td><td>须满足 high ≥ max(o,c)、low ≤ min(o,c)</td></tr>
+          <tr><td class="mono">is_closed</td><td>可选</td><td>1 = 已收盘；未收盘 bar 直接跳过</td></tr>
+          <tr><td class="mono">synthetic</td><td>可选</td><td>真实数据务必留空或写 0；写 1 会永久标记为合成</td></tr>
+          </tbody></table>
+          <div class="hr"></div>
+          <div class="small muted">载入后强制 validate_bars：拒绝缺列、乱序、重复时间戳、OHLC 矛盾、周期不对齐。</div>
+        </div>
+      </div>
+      <div class="card">
+        <h2>「可靠」不只是「能下载」：八条质量红线</h2>
+        <div id="rules"></div>
+      </div>
+    </section>
+
+    <!-- ============ 文档 ============ -->
+    <section id="docs">
+      <div class="card">
+        <h2>项目文档</h2>
+        <div class="tabs" id="docTabs"></div>
+        <pre id="docBody" style="max-height:620px;white-space:pre-wrap">选择上方文档查看内容。</pre>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+const BOOT = __BOOTSTRAP_JSON__;
+let STATE = {overview:BOOT, result:BOOT.result || null, run:BOOT.default_run || 'backtest', live:false, doc:''};
+const $ = id => document.getElementById(id);
+const esc = s => String(s==null?'':s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pct = x => (Number(x||0)*100).toFixed(2)+'%';
+const sgn = x => Number(x)>=0 ? 'up' : 'down';
+const fmt = (x,n=2) => Number(x||0).toLocaleString('en-US',{minimumFractionDigits:n,maximumFractionDigits:n});
+function utc(ts){ if(!ts) return '—'; const v=Number(ts); if(!isFinite(v)) return String(ts);
+  return new Date(v).toISOString().slice(0,16).replace('T',' ')+' UTC'; }
+function valOr(v,d='—'){ return (v===undefined||v===null||v==='')?d:v; }
+
+/* ---------- navigation ---------- */
+document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on');
+  document.querySelectorAll('section').forEach(s=>s.classList.remove('on'));
+  $(b.dataset.sec).classList.add('on');
+  window.scrollTo({top:0,behavior:'smooth'});
+});
+
+/* ---------- KPI + overview ---------- */
+function renderOverview(){
+  const o=STATE.overview, r=STATE.result, m=(r&&r.metrics)||{}, meta=(r&&r.meta)||{};
+  $('footVer').textContent = 'v'+(o.system.version||'1.0')+' · '+o.system.runtime;
+  $('viol').textContent = (o.safety_violations===0?'0':String(o.safety_violations));
+  const w=$('synthWarn');
+  if(meta.data_is_synthetic){
+    w.style.display='block';
+    w.innerHTML='<b>⚠ 当前展示的是合成数据（synthetic），不是 BTC/ETH 真实行情。</b> 仅用于验证系统功能，禁止据此得出任何投资结论。请到「数据源」页按官方归档导入真实 K 线后再跑回测。';
+  } else { w.style.display='none'; }
+  const items=[
+    ['总收益', pct(m.total_return), sgn(m.total_return), '区间累计'],
+    ['年化收益', pct(m.annual_return), sgn(m.annual_return), '按 bar 周期折算'],
+    ['夏普比率', fmt(m.sharpe,3), sgn(m.sharpe), '年化 · 无风险利率 0'],
+    ['最大回撤', pct(m.max_drawdown), 'down', '权益峰值回落'],
+    ['胜率', pct(m.win_rate), '', fmt(m.trade_count,0)+' 笔已平仓交易'],
+    ['盈亏比', fmt(m.profit_factor,3), '', '毛利 / 毛损'],
+    ['信号 / 成交', fmt((r&&r.signals_total)||0,0)+' / '+fmt((r&&r.summary||{}).fills||0,0), '', '逐 bar 信号 → 订单 → 成交'],
+    ['期末权益', fmt(m.final_equity,2), sgn(m.final_equity-(meta.initial_cash||10000)), 'USDT · 含浮盈'],
+  ];
+  $('kpis').innerHTML=items.map(it=>`<div class="kpi"><div class="lab">${it[0]}</div><div class="val ${it[2]}">${it[1]}</div><div class="hint">${it[3]}</div></div>`).join('');
+  $('eqTag').textContent = (r&&r.equity_points_total||0).toLocaleString()+' 个权益点'+(r&&r.equity_curve.length<r.equity_points_total?' · 已降采样':'')+' · '+(r?esc(r.id):'');
+  const rows=[
+    ['运行 ID', r?esc(r.id):'—'], ['模式', esc((r&&r.summary||{}).mode||meta.mode)],
+    ['策略', esc((meta.strategy||{}).name||'—')], ['标的', esc((meta.symbols||[]).join(' / ')||'—')],
+    ['周期', esc(meta.interval||'—')+' · '+fmt(meta.bar_count||0,0)+' bars'],
+    ['数据源', esc(meta.data_source||'—')],
+    ['数据真实性', meta.data_is_synthetic?'<span class="chip D" style="background:rgba(211,47,47,.12);color:var(--up)">SYNTHETIC</span>':'<span class="chip PASS">REAL</span>'],
+    ['撮合保真度', esc(meta.fidelity||'—')],
+    ['手续费 / 滑点', esc(JSON.stringify(meta.cost_assumption||{}))],
+    ['区间 (UTC)', esc(meta.start_utc||'—')+' ~ '+esc(meta.end_utc||'—')],
+    ['配置指纹', '<span class="mono">'+esc(String(meta.config_hash||'—')).slice(0,20)+'</span>'],
+  ];
+  $('metaBox').innerHTML=rows.map(x=>`<div class="meta-row"><span>${x[0]}</span><span style="text-align:right;word-break:break-all">${x[1]}</span></div>`).join('');
+  drawChart();
+}
+
+/* ---------- chart ---------- */
+let CHART=null;
+function drawChart(){
+  const svg=$('chart'), r=STATE.result;
+  const eq=(r&&r.equity_curve)||[];
+  if(eq.length<2){ svg.innerHTML='<text x="20" y="40" fill="var(--muted)" font-size="13">暂无权益数据</text>'; return; }
+  const W=960,H=300,PL=62,PR=14,PT=16,PB=28, iw=W-PL-PR, ih=H-PT-PB;
+  const vals=eq.map(p=>Number(p.equity)||0), dds=eq.map(p=>Math.abs(Number(p.drawdown)||0));
+  const lo=Math.min(...vals), hi=Math.max(...vals), pad=(hi-lo)*0.12||1;
+  const y0=lo-pad, y1=hi+pad, maxDD=Math.max(...dds,0.0001);
+  const X=i=>PL+i*iw/(eq.length-1), Y=v=>PT+ih-(v-y0)/(y1-y0)*ih;
+  const line=vals.map((v,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(v).toFixed(1)).join(' ');
+  const area=line+` L ${X(eq.length-1).toFixed(1)} ${PT+ih} L ${PL} ${PT+ih} Z`;
+  const ddArea=dds.map((d,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+(PT+ih-d/maxDD*ih*0.42).toFixed(1)).join(' ')
+    +` L ${X(eq.length-1).toFixed(1)} ${PT+ih} L ${PL} ${PT+ih} Z`;
+  let g='';
+  for(let k=0;k<=4;k++){ const yy=PT+ih*k/4, lab=fmt(y1-(y1-y0)*k/4,0);
+    g+=`<line x1="${PL}" y1="${yy}" x2="${W-PR}" y2="${yy}" stroke="var(--line)" stroke-width="1"/>`+
+       `<text x="${PL-8}" y="${yy+4}" text-anchor="end" fill="var(--muted)" font-size="10">${lab}</text>`; }
+  [0,Math.floor(eq.length/3),Math.floor(2*eq.length/3),eq.length-1].forEach(i=>{
+    g+=`<text x="${X(i).toFixed(1)}" y="${H-8}" text-anchor="middle" fill="var(--muted)" font-size="10">${new Date(eq[i].ts).toISOString().slice(0,10)}</text>`; });
+  const color=vals[vals.length-1]>=vals[0]?'var(--up)':'var(--down)';
+  svg.innerHTML=`<defs><linearGradient id="ag" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="${color}" stop-opacity=".20"/><stop offset="100%" stop-color="${color}" stop-opacity="0"/>
+    </linearGradient></defs>${g}
+    <path d="${ddArea}" fill="var(--down)" fill-opacity=".10" stroke="none"/>
+    <path d="${area}" fill="url(#ag)" stroke="none"/>
+    <path d="${line}" fill="none" stroke="${color}" stroke-width="2" stroke-linejoin="round"/>
+    <circle cx="${X(eq.length-1).toFixed(1)}" cy="${Y(vals[vals.length-1]).toFixed(1)}" r="3.5" fill="${color}"/>
+    <line id="cross" x1="0" y1="${PT}" x2="0" y2="${PT+ih}" stroke="var(--muted)" stroke-dasharray="3 3" style="display:none"/>`;
+  CHART={eq,vals,dds,X,Y,PL,PR,PT,PB,iw,ih,W,H};
+  const wrap=$('chartWrap'), tip=$('tip');
+  wrap.onmousemove=e=>{
+    if(!CHART) return;
+    const box=svg.getBoundingClientRect(), rel=(e.clientX-box.left)/box.width*CHART.W;
+    let i=Math.round((rel-CHART.PL)/CHART.iw*(CHART.eq.length-1));
+    i=Math.max(0,Math.min(CHART.eq.length-1,i));
+    const c=svg.querySelector('#cross'); if(c){c.style.display='block';c.setAttribute('x1',CHART.X(i));c.setAttribute('x2',CHART.X(i));}
+    tip.style.display='block';
+    tip.style.left=Math.min(e.clientX-wrap.getBoundingClientRect().left+12,wrap.clientWidth-190)+'px';
+    tip.style.top=Math.max(e.clientY-wrap.getBoundingClientRect().top-46,4)+'px';
+    tip.textContent=`${new Date(CHART.eq[i].ts).toISOString().slice(0,16).replace('T',' ')} UTC · 权益 ${fmt(CHART.vals[i],2)} · 回撤 ${pct(CHART.dds[i])}`;
+  };
+  wrap.onmouseleave=()=>{tip.style.display='none';const c=svg.querySelector('#cross');if(c)c.style.display='none';};
+}
+
+/* ---------- runs ---------- */
+function renderRuns(){
+  const runs=(STATE.overview.runs)||[];
+  $('runTable').innerHTML=runs.map(x=>`<tr class="run-item" data-run="${esc(x.id)}">
+    <td class="mono">${esc(x.id)}</td><td>${esc(x.mode)}</td><td>${esc(x.strategy)}</td>
+    <td>${fmt(x.bars,0)}</td><td>${fmt(x.trades,0)}</td>
+    <td class="${sgn(x.return)}">${pct(x.return)}</td>
+    <td>${x.synthetic?'<span class="chip FLAT">合成</span>':'<span class="chip PASS">真实</span>'}</td></tr>`).join('')||'<tr><td colspan="7" class="muted">暂无运行记录</td></tr>';
+  document.querySelectorAll('.run-item').forEach(tr=>tr.onclick=()=>loadRun(tr.dataset.run));
+  $('fStrategy').innerHTML=(STATE.overview.strategies||[]).map(s=>`<option value="${esc(s.name)}">${esc(s.name)} · ${esc((s.doc||'').slice(0,26))}</option>`).join('');
+  $('runModeTag').textContent=STATE.live?'服务端在线 · 可实际发起回测':'静态快照 · 需启动服务才能发起回测';
+  $('btnRun').disabled=!STATE.live;
+}
+
+/* ---------- trades ---------- */
+function renderTrades(){
+  const r=STATE.result; if(!r) return;
+  $('tradeTag').textContent=`显示 ${Math.min((r.trades||[]).length,200)} 笔`;
+  $('tradeTable').innerHTML=(r.trades||[]).map(t=>`<tr>
+    <td class="mono">${esc(t.symbol)}</td><td><span class="chip ${esc(t.direction)}">${esc(t.direction)}</span></td>
+    <td class="mono small">${utc(t.entry_ts)}</td><td class="mono small">${utc(t.exit_ts)}</td>
+    <td>${fmt(t.entry_price,2)}</td><td>${fmt(t.exit_price,2)}</td><td>${fmt(t.qty,5)}</td>
+    <td class="${sgn(t.net_pnl)}">${fmt(t.net_pnl,2)}</td><td>${fmt(t.holding_bars,0)}</td></tr>`).join('')||'<tr><td colspan="9" class="muted">本次运行无已平仓交易</td></tr>';
+  const sigs=(r.signals||[]).slice().reverse();
+  $('sigTag').textContent=`最近 ${sigs.length} 条 / 共 ${fmt(r.signals_total||0,0)} 条`;
+  $('sigTable').innerHTML=sigs.map(s=>`<tr>
+    <td class="mono small">${utc(s.ts)}</td><td class="mono">${esc(s.symbol)}</td>
+    <td><span class="chip ${esc(s.direction)}">${esc(s.direction)}</span></td>
+    <td>${fmt((s.target_weight||0)*100,1)}%</td><td class="small">${esc(s.reason)}</td>
+    <td class="mono small">${esc(s.strategy)}</td></tr>`).join('')||'<tr><td colspan="6" class="muted">无信号</td></tr>';
+  const b=r.breakdown||{}, blocks=[
+    ['按方向', b.by_direction], ['按标的', b.by_symbol], ['按月', b.by_month]
+  ];
+  $('breakdown').innerHTML=blocks.map(([title,obj])=>{
+    const rows=Object.entries(obj||{}).slice(0,12);
+    return `<div class="card"><h2>${title}盈亏分解</h2>`+(rows.length?rows.map(([k,v])=>{
+      const n=(typeof v==='object'&&v!==null)?(v.net_pnl!==undefined?v.net_pnl:(v.pnl!==undefined?v.pnl:0)):v;
+      return `<div class="meta-row"><span>${esc(k)}</span><span class="${sgn(n)}">${fmt(n,2)}</span></div>`;}).join(''):'<div class="muted small">无数据</div>')+'</div>';
+  }).join('');
+}
+
+/* ---------- acceptance ---------- */
+function renderAccept(){
+  const a=STATE.overview.acceptance||{};
+  $('acceptBanner').innerHTML=a.passed
+    ? `<div class="ok-banner">✅ 第 ${a.round} 轮 PRD 代码验收通过 · P0 ${a.p0_pass}/${a.p0_total} · 可交付</div>`
+    : `<div class="warn"><b>❌ 验收未通过，已打回返工</b>：失败项 ${esc((a.failed||[]).join(', ')||'未知')}</div>`;
+  const stats=[['验收轮次','#'+a.round,''],['P0 通过',a.p0_pass+'/'+a.p0_total,a.passed?'up':'down'],
+    ['检查项总数',(a.checks||[]).length,''],['自动化用例',a.tests||0,''],
+  ];
+  $('acceptKpis').innerHTML=stats.map(s=>`<div class="kpi"><div class="lab">${s[0]}</div><div class="val ${s[2]}">${s[1]}</div><div class="hint">${a.ts||''}</div></div>`).join('');
+  $('checkTable').innerHTML=(a.checks||[]).map(c=>`<tr><td class="mono">${esc(c.id)}</td><td>${esc(c.title)}</td>
+    <td>${esc(c.priority||'P0')}</td><td><span class="chip ${c.status==='PASS'?'PASS':'FAIL'}">${esc(c.status)}</span></td>
+    <td class="small muted">${esc(c.evidence)}</td></tr>`).join('')||'<tr><td colspan="5" class="muted">暂无验收数据</td></tr>';
+  $('histBox').innerHTML=(a.history||[]).slice().reverse().map(h=>`<div class="meta-row"><span>轮次 #${h.round} · ${esc(h.ts)}</span>
+    <span>${h.passed?'<span class="chip PASS">PASS</span>':'<span class="chip FAIL">打回</span>'} ${h.p0_pass}/${h.p0_total} P0 · ${h.duration}s</span></div>`).join('')||'<div class="muted small">无历史</div>';
+  $('reworkBox').textContent=a.rework||'（无返工清单）';
+}
+
+/* ---------- data sources ---------- */
+function renderData(){
+  const ds=STATE.overview.datasources||[];
+  const real=(STATE.overview.runs||[]).filter(x=>!x.synthetic);
+  $('realDataBox').innerHTML=real.length?`<div class="ok-banner">✅ 本地已导入并验证真实行情：${real.map(x=>esc(x.id)+'（'+esc(x.source)+'，'+fmt(x.bars,0)+' bars，'+pct(x.return)+'）').join('；')}<br>
+    <span class="small" style="font-weight:400">数据来源为交易所官方月度归档，逐文件 SHA-256 校验通过、0 拒绝行、0 缺口。可在「运行回测」页切换查看并与合成数据对比。</span></div>`
+    : `<div class="warn"><b>当前还没有真实数据运行。</b> 按下方命令导入官方归档后，回测结果才会标记为 REAL。</div>`;
+  $('dsTable').innerHTML=ds.map(d=>`<tr><td><span class="chip ${esc(d.grade.replace('-',''))} grade">${esc(d.grade)}</span></td>
+    <td><b>${esc(d.name)}</b></td><td class="small">${esc(d.coverage)}</td><td class="small">${esc(d.verify)}</td>
+    <td class="small">${esc(d.use)}</td><td>${esc(d.verdict)}</td></tr>`).join('');
+  $('rules').innerHTML=(STATE.overview.quality_rules||[]).map((t,i)=>`<div class="meta-row"><span style="min-width:26px">${String(i+1).padStart(2,'0')}</span><span style="text-align:left">${esc(t)}</span></div>`).join('');
+}
+
+/* ---------- docs ---------- */
+function renderDocs(){
+  const docs=STATE.overview.docs||[];
+  $('docTabs').innerHTML=docs.map(d=>`<button data-doc="${esc(d.name)}">${esc(d.name)}</button>`).join('');
+  document.querySelectorAll('#docTabs button').forEach(b=>b.onclick=async()=>{
+    document.querySelectorAll('#docTabs button').forEach(x=>x.classList.remove('on'));
+    b.classList.add('on'); const name=b.dataset.doc;
+    $('docBody').textContent='加载中…';
+    if(STATE.live){
+      try{ const r=await fetch('/api/docs?name='+encodeURIComponent(name)); $('docBody').textContent=await r.text(); }
+      catch(e){ $('docBody').textContent='读取失败：'+e; }
+    } else {
+      const cached=(STATE.overview.doc_contents||{})[name];
+      $('docBody').textContent=cached||('静态快照未内嵌该文档全文。启动服务后可查看：python scripts/web_console.py --port 8765\n文件路径：'+
+        (docs.find(d=>d.name===name)||{}).path);
+    }
+  });
+  if(docs.length) document.querySelector('#docTabs button').click();
+}
+
+/* ---------- strategy lab: editable params / factors / coefficients ---------- */
+let LAB = {strategy:'factor_combo', params:{}, cost:{}, factors:{}, plans:[], results:[], ready:false};
+const labClone = o => JSON.parse(JSON.stringify(o));
+const labSchema = () => (STATE.overview.strategies||[]).find(s=>s.name===LAB.strategy)||null;
+
+function labCoerce(el, type){
+  if(type==='bool') return el.checked;
+  const v=el.value;
+  if(type==='int') return parseInt(v,10);
+  if(type==='float'||type==='number') return Number(v);
+  if(type==='object'||type==='list'){ try{return JSON.parse(v);}catch(e){return v;} }
+  return v;
+}
+function labField(k, sch, val){
+  let ctl;
+  if(sch.type==='bool'){
+    ctl=`<input type="checkbox" data-pkey="${esc(k)}" ${val?'checked':''} style="width:auto">`;
+  } else if(sch.type==='enum'){
+    ctl=`<select data-pkey="${esc(k)}">`+(sch.options||[]).map(o=>
+      `<option value="${esc(o)}" ${o===val?'selected':''}>${esc(o)}</option>`).join('')+`</select>`;
+  } else if(['int','float','number'].includes(sch.type)){
+    ctl=`<input type="number" data-pkey="${esc(k)}" value="${esc(val)}" step="${sch.step||(sch.type==='int'?1:'any')}"`+
+        `${sch.min!==undefined?' min="'+sch.min+'"':''}${sch.max!==undefined?' max="'+sch.max+'"':''}>`;
+  } else {
+    const shown = (val && typeof val==='object') ? JSON.stringify(val) : (val===undefined||val===null?'':val);
+    ctl=`<input type="text" data-pkey="${esc(k)}" value="${esc(shown)}">`;
+  }
+  const main = sch.definition || sch.help || '';
+  const extra = (sch.definition && sch.effect) ? '影响：'+sch.effect : '';
+  return `<div class="field"><label>${esc(k)}</label>${ctl}`+
+         (main?`<div class="mini">${esc(main)}</div>`:'')+
+         (extra?`<div class="mini">${esc(extra)}</div>`:'')+`</div>`;
+}
+function renderLabParams(){
+  const s=labSchema(); if(!s) return;
+  const skip=(LAB.strategy==='factor_combo')?new Set(['factors','factor_params','weights']):new Set();
+  let html='';
+  for(const [k,sch] of Object.entries(s.param_schema)){
+    if(!skip.has(k)) html+=labField(k,sch,LAB.params[k]);
+  }
+  $('labParams').innerHTML=html;
+  $('labParams').querySelectorAll('[data-pkey]').forEach(el=>{
+    el.onchange=()=>{ LAB.params[el.dataset.pkey]=labCoerce(el,s.param_schema[el.dataset.pkey].type); };
+  });
+}
+function initLabFactors(s){
+  const chosen=new Set(LAB.params.factors||[]);
+  LAB.factors={};
+  (s.factor_catalogue||[]).forEach(f=>{
+    LAB.factors[f.name]={
+      enabled: chosen.has(f.name),
+      weight: (LAB.params.weights||{})[f.name] || 1.0,
+      params: Object.assign({}, f.defaults, (LAB.params.factor_params||{})[f.name]||{})
+    };
+  });
+}
+function renderLabFactors(){
+  const s=labSchema(); if(!s) return;
+  const isFc=LAB.strategy==='factor_combo';
+  $('labFactorWrap').style.display=isFc?'block':'none';
+  if(!isFc) return;
+  $('labFactors').innerHTML=(s.factor_catalogue||[]).map(f=>{
+    const st=LAB.factors[f.name]||{enabled:false,weight:1,params:f.defaults};
+    const docs=f.param_docs||{};
+    const rows=Object.entries(f.defaults).map(([k,v])=>
+      `<div class="fparam"><div class="frow"><label title="${esc(docs[k]||'')}">${esc(k)}</label><input type="number" step="any" data-fp="${esc(k)}" value="${esc(st.params[k]===undefined?v:st.params[k])}"></div>`+
+      (docs[k]?`<div class="mini">${esc(docs[k])}</div>`:'')+`</div>`).join('');
+    return `<div class="fcard ${st.enabled?'open':''}" data-fname="${esc(f.name)}">
+      <div class="fh"><span><input type="checkbox" data-fenable style="width:auto" ${st.enabled?'checked':''}> <b>${esc(f.name)}</b> ${f.is_gate?'<span class="chip FLAT">门控</span>':''}</span>
+      <span class="mini">${esc(f.label)} ▾</span></div>
+      <div class="fb">
+        <div class="fdesc">${esc(f.description||'')}</div>
+        <div class="fml">${esc(f.formula||'')}</div>
+        ${rows}
+        <div class="frow"><label>权重系数</label><input type="number" step="any" data-fweight value="${esc(st.weight)}"></div>
+        <div class="mini">权重仅 weighted 规则生效 · 预热 ${esc(f.warmup||'—')}${f.caveat?' · '+esc(f.caveat):''}</div>
+      </div></div>`;
+  }).join('');
+  $('labFactors').querySelectorAll('.fcard').forEach(card=>{
+    const name=card.dataset.fname, st=LAB.factors[name];
+    card.querySelector('.fh').onclick=e=>{ if(e.target.hasAttribute('data-fenable')) return; card.classList.toggle('open'); };
+    card.querySelector('[data-fenable]').onchange=e=>{ st.enabled=e.target.checked; card.classList.toggle('open',st.enabled); };
+    card.querySelector('[data-fweight]').onchange=e=>{ st.weight=Number(e.target.value)||1; };
+    card.querySelectorAll('[data-fp]').forEach(inp=>{
+      inp.onchange=()=>{ st.params[inp.dataset.fp]=Number(inp.value); };
+    });
+  });
+}
+function renderLabCost(){
+  const schema=STATE.overview.cost_schema||[];
+  $('labCost').innerHTML=schema.map(s=>labField(s.key,s,LAB.cost[s.key]===undefined?s.default:LAB.cost[s.key])).join('');
+  $('labCost').querySelectorAll('[data-pkey]').forEach(el=>{
+    const sch=schema.find(x=>x.key===el.dataset.pkey)||{type:'str'};
+    el.onchange=()=>{ LAB.cost[el.dataset.pkey]=labCoerce(el,sch.type==='number'?'float':sch.type); };
+  });
+}
+function selectLabStrategy(name){
+  LAB.strategy=name;
+  const s=labSchema(); if(!s) return;
+  LAB.params=labClone(s.defaults);
+  $('labDoc').innerHTML=
+    `<div><b>${esc(s.label||s.name)}</b> · ${esc(s.description||s.doc||'')}</div>`+
+    (s.entry?`<div>入场：${esc(s.entry)}</div>`:'')+
+    (s.exit?`<div>离场：${esc(s.exit)}</div>`:'')+
+    (s.position?`<div>持仓：${esc(s.position)} · 预热 ${esc(s.warmup_rule||'')}（默认 ${s.warmup_bars} 根 bar）</div>`:'')+
+    (s.bounds?`<div>约束：${esc(s.bounds)}</div>`:'');
+  initLabFactors(s);
+  renderLabParams(); renderLabFactors();
+}
+function openManual(){
+  const h=BOOT.manual_html||'';
+  $('manualFrame').srcdoc=h||
+    '<html><body style="font:14px sans-serif;padding:24px">手册尚未生成，请在项目目录运行：<code>python scripts/build_lab_manual.py</code></body></html>';
+  $('manualMask').style.display='flex';
+}
+function closeManual(){ $('manualMask').style.display='none'; }
+function configBrief(p){
+  if(p.strategy==='factor_combo') return (p.params.factors||[]).join('+')+' / '+p.params.rule;
+  return Object.entries(p.params||{}).slice(0,3).map(([k,v])=>
+    k+'='+(typeof v==='object'?JSON.stringify(v):v)).join(', ');
+}
+function collectLab(){
+  const p=labClone(LAB.params);
+  if(LAB.strategy==='factor_combo'){
+    const f=[],w={},fp={};
+    Object.entries(LAB.factors).forEach(([n,st])=>{
+      if(st.enabled){ f.push(n); w[n]=st.weight; fp[n]=st.params; }
+    });
+    if(!f.length){ alert('请至少勾选一个因子'); return null; }
+    p.factors=f; p.weights=w; p.factor_params=fp;
+  }
+  let grid=null; const gt=$('labGrid').value.trim();
+  if(gt){ try{ grid=JSON.parse(gt); }catch(e){ alert('参数网格 JSON 无效：'+e); return null; } }
+  return {
+    label: $('labLabel').value.trim() || (LAB.strategy+' @ '+new Date().toLocaleTimeString('zh-CN')),
+    strategy: LAB.strategy, params: p, cost: labClone(LAB.cost),
+    symbols: $('labSymbols').value.split(',').map(s=>s.trim()).filter(Boolean),
+    interval: $('labInterval').value, bars: Number($('labBars').value)||2000,
+    data_path: $('labData').value.trim(),
+    walk_forward: $('labWf').checked, cost_stress: $('labCs').checked, grid: grid
+  };
+}
+function renderLabPlans(){
+  $('labPlanCount').textContent=LAB.plans.length;
+  $('labPlans').innerHTML=LAB.plans.map((p,i)=>
+    `<div class="plan"><span>${i+1}. ${esc(p.label)} <span class="mini">${esc(configBrief(p))}</span></span>
+     <button class="btn" data-del="${i}" style="padding:3px 8px">移除</button></div>`).join('')||'<div class="mini">清单为空</div>';
+  $('labPlans').querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{
+    LAB.plans.splice(Number(b.dataset.del),1); renderLabPlans();
+  });
+}
+function renderLabResults(){
+  $('labResults').innerHTML=LAB.results.length?LAB.results.map(x=>
+    `<tr><td>${esc(x.label)}</td><td class="mini">${esc(x.brief)}</td>
+     <td class="${sgn(x.metrics.total_return)}">${pct(x.metrics.total_return)}</td>
+     <td>${fmt(x.metrics.sharpe,3)}</td><td class="down">${pct(x.metrics.max_drawdown)}</td>
+     <td>${fmt((x.summary||{}).trades||0,0)}</td><td>${fmt(x.metrics.total_fees,2)}</td>
+     <td class="mono mini"><a href="#" data-run="${esc(x.run)}">${esc(x.run)}</a></td></tr>`).join('')
+    :'<tr><td colspan="8" class="muted">暂无结果。点「运行当前方案」开始。</td></tr>';
+  $('labResults').querySelectorAll('a[data-run]').forEach(a=>a.onclick=e=>{
+    e.preventDefault(); loadRun(a.dataset.run);
+    document.querySelector('.nav button[data-sec="overview"]').click();
+  });
+}
+function renderGridResults(research){
+  const g=(research&&research.param_grid)||[];
+  if(!g.length){ $('labGridCard').style.display='none'; return; }
+  $('labGridCard').style.display='block';
+  const ok=g.filter(x=>x.ok).sort((a,b)=>(b.metrics.sharpe||0)-(a.metrics.sharpe||0));
+  const ordered=ok.concat(g.filter(x=>!x.ok));
+  $('labGridTag').textContent=ok.length+' / '+g.length+' 组成功 · 按夏普降序';
+  $('labGridRows').innerHTML=ordered.map(x=>x.ok?
+    `<tr><td class="mono mini">${esc(JSON.stringify(x.params))}</td>
+     <td class="${sgn(x.metrics.total_return)}">${pct(x.metrics.total_return)}</td>
+     <td>${fmt(x.metrics.sharpe,3)}</td><td class="down">${pct(x.metrics.max_drawdown)}</td>
+     <td>${fmt(x.metrics.trade_count,0)}</td></tr>`
+    :`<tr><td class="mono mini">${esc(JSON.stringify(x.params))}</td><td colspan="4" class="mini">失败：${esc(x.error)}</td></tr>`).join('');
+}
+async function runLabOne(p){
+  $('labStatus').textContent='正在运行：'+p.label+' …';
+  try{
+    const r=await fetch('/api/backtest',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(p)});
+    const d=await r.json();
+    $('labLog').textContent='$ '+(d.command||'')+'\n\n'+(d.log||JSON.stringify(d,null,2));
+    if(d.ok){
+      LAB.results.unshift({label:p.label,brief:configBrief(p),metrics:d.metrics||{},
+                           summary:d.summary||{},run:d.run});
+      renderLabResults(); renderGridResults(d.research);
+      $('labStatus').textContent='✔ 完成 '+d.run+' · 耗时 '+d.elapsed+'s';
+      try{ STATE.overview=await (await fetch('/api/overview')).json(); renderRuns(); renderAccept(); }catch(e){}
+    } else { $('labStatus').textContent='✘ 运行失败，请查看日志'; }
+  }catch(e){ $('labStatus').textContent='请求失败：'+e; }
+}
+function renderLab(){
+  if(!LAB.ready){
+    LAB.ready=true;
+    const strats=STATE.overview.strategies||[];
+    $('labStrategy').innerHTML=strats.map(s=>
+      `<option value="${esc(s.name)}">${esc(s.name)} · ${esc((s.doc||'').slice(0,32))}</option>`).join('');
+    $('labInterval').innerHTML=(STATE.overview.intervals||['15m']).map(x=>
+      `<option value="${esc(x)}" ${x==='15m'?'selected':''}>${esc(x)}</option>`).join('');
+    (STATE.overview.cost_schema||[]).forEach(s=>{ LAB.cost[s.key]=s.default; });
+    $('labStrategy').value=LAB.strategy;
+    selectLabStrategy(LAB.strategy);
+    renderLabCost();
+    $('labStrategy').onchange=()=>selectLabStrategy($('labStrategy').value);
+    $('labRun').onclick=async()=>{ const p=collectLab(); if(p) await runLabOne(p); };
+    $('labAdd').onclick=()=>{ const p=collectLab(); if(p){ LAB.plans.push(p); renderLabPlans(); $('labStatus').textContent='已加入对比清单：'+p.label; } };
+    $('labRunAll').onclick=async()=>{
+      if(!LAB.plans.length){ alert('对比清单为空，请先加入方案'); return; }
+      for(const p of LAB.plans) await runLabOne(p);
+    };
+    $('labClear').onclick=()=>{ LAB.results=[]; LAB.plans=[]; renderLabPlans(); renderLabResults();
+      $('labGridCard').style.display='none'; $('labStatus').textContent='已清空'; };
+    $('labManual').onclick=openManual;
+    $('manualClose').onclick=closeManual;
+    $('manualMask').onclick=e=>{ if(e.target===$('manualMask')) closeManual(); };
+    document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeManual(); });
+    renderLabPlans(); renderLabResults();
+  }
+  $('labModeTag').textContent=STATE.live?'服务端在线 · 可运行回测':'静态快照 · 需启动服务才能运行';
+  ['labRun','labAdd','labRunAll'].forEach(id=>{ $(id).disabled=!STATE.live; });
+}
+
+function renderAll(){ renderOverview(); renderRuns(); renderTrades(); renderAccept(); renderData(); renderDocs(); renderLab(); }
+
+/* ---------- data loading ---------- */
+async function loadRun(name){
+  try{
+    const r=await fetch('/api/result?run='+encodeURIComponent(name));
+    if(!r.ok) throw new Error('HTTP '+r.status);
+    const d=await r.json(); STATE.result=d; STATE.run=name; renderOverview(); renderTrades();
+  }catch(e){ $('runStatus').textContent='加载结果失败：'+e; }
+}
+async function probe(){
+  try{
+    const r=await fetch('/api/overview',{cache:'no-store'});
+    if(!r.ok) throw new Error('offline');
+    STATE.overview=await r.json(); STATE.live=true;
+    $('liveDot').classList.remove('off'); $('liveTxt').textContent='服务在线 · 可交互';
+  }catch(e){
+    STATE.live=false; $('liveDot').classList.add('off'); $('liveTxt').textContent='静态快照（只读）';
+  }
+  renderAll();
+}
+$('btnRefresh').onclick=probe;
+$('btnReport').onclick=()=>{
+  const u=STATE.live?('/report?run='+encodeURIComponent(STATE.run)):(BOOT.report_path||'backtest/report.html');
+  window.open(u,'_blank');
+};
+$('btnRun').onclick=async()=>{
+  const btn=$('btnRun'); btn.disabled=true; $('runStatus').textContent='回测运行中…';
+  $('runLog').style.display='block'; $('runLogText').textContent='请稍候，正在调用回测引擎…';
+  try{
+    const payload={strategy:$('fStrategy').value, bars:Number($('fBars').value)||2000,
+      portfolio:$('fPortfolio').value.trim(), data_path:$('fData').value.trim(),
+      walk_forward:$('fWf').checked, cost_stress:$('fCs').checked};
+    const r=await fetch('/api/backtest',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+    const d=await r.json();
+    $('runLogText').textContent=(d.command?'$ '+d.command+'\n\n':'')+(d.log||JSON.stringify(d,null,2));
+    if(d.ok){
+      $('runStatus').textContent='✔ 完成，耗时 '+d.elapsed+'s → '+d.run;
+      const ov=await (await fetch('/api/overview')).json(); STATE.overview=ov;
+      await loadRun(d.run); renderRuns(); renderAccept();
+    } else { $('runStatus').textContent='✘ 回测失败，请查看下方日志'; }
+  }catch(e){ $('runStatus').textContent='请求失败：'+e; $('runLogText').textContent=String(e); }
+  finally{ btn.disabled=false; }
+};
+renderAll();
+probe();
+</script>
+<div class="manual-mask" id="manualMask" style="display:none">
+  <div class="manual-box">
+    <div class="manual-head">
+      <b>📖 策略实验室操作手册</b>
+      <span class="mini">由代码定义自动生成 · 全文 docs/LAB_MANUAL.md</span>
+      <span class="sp"></span>
+      <button class="btn" id="manualClose">关闭</button>
+    </div>
+    <iframe class="manual-frame" id="manualFrame" title="策略实验室操作手册"></iframe>
+  </div>
+</div>
+</body>
+</html>

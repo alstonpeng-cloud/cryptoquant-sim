@@ -1,0 +1,39 @@
+{
+  "ok": true,
+  "checks": {
+    "data_validation": {
+      "pass": true,
+      "bars": 5000,
+      "symbols": [
+        "BTC/USDT",
+        "ETH/USDT"
+      ]
+    },
+    "static_safety_scan": {
+      "pass": true,
+      "violations": []
+    },
+    "truncate_replay": {
+      "pass": true,
+      "cut": 2500,
+      "full_prefix_signals": 5000,
+      "truncated_signals": 5000,
+      "first_mismatch_index": null
+    },
+    "warmup_no_trade": {
+      "pass": true,
+      "warmup_bars": 68,
+      "fills": 128
+    },
+    "last_bar_unfilled": {
+      "pass": true,
+      "unfilled": 0,
+      "last_emit_utc": "2025-02-22 01:59:59 UTC"
+    },
+    "equity_identity": {
+      "pass": true,
+      "points": 5000
+    }
+  },
+  "config_hash": "a57022b56eee0a21"
+}

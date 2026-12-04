@@ -1,0 +1,6 @@
+[2026-11-29T10:13:13Z] PASS static safety scan (0 order-placing code paths)
+[2026-11-29T10:13:13Z] PASS network policy (public market-data GET only)
+[2026-11-29T10:13:13Z] MODE=PAPER SIGNAL-ONLY / zero real orders
+[2026-11-29T10:13:13Z] PAPER START feed=synthetic:seed=7 mode=replay
+[2026-11-29T10:13:14Z] replay consumed 200 steps (offline, deterministic)
+[2026-11-29T10:13:14Z] PAPER STOP steps=200 signals=400 fills=4 real_orders=0

@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>策略实验室操作手册 · CryptoQuant Sim</title>
+<style>
+:root{--bg:#f4f6fa;--panel:#fff;--panel2:#fafbfd;--ink:#17212f;--muted:#6b7789;
+--line:#e3e8f0;--brand:#1f4e79;--brand2:#2b6cb0;--code-bg:#eef2f8}
+@media (prefers-color-scheme:dark){:root{--bg:#11161e;--panel:#1a212c;--panel2:#202936;
+--ink:#e8eef7;--muted:#9aa8bb;--line:#2b3646;--brand:#7db3ef;--brand2:#5b9bea;--code-bg:#151c26}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.75 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{display:grid;grid-template-columns:250px minmax(0,1fr);max-width:1320px;margin:0 auto;gap:28px;padding:28px}
+.toc{position:sticky;top:28px;align-self:start;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;max-height:calc(100vh - 56px);overflow:auto}
+.toc b{display:block;font-size:12px;color:var(--muted);margin-bottom:10px;letter-spacing:.5px}
+.toc a{display:block;color:var(--muted);text-decoration:none;font-size:12.5px;padding:5px 8px;border-radius:6px}
+.toc a:hover{background:var(--panel2);color:var(--brand2)}
+article{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:30px 34px;min-width:0}
+h1{font-size:25px;margin:0 0 12px;color:var(--brand2)}
+h2{font-size:19px;margin:34px 0 14px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+h3{font-size:15.5px;margin:24px 0 10px;color:var(--brand2)}
+p{margin:10px 0}
+blockquote{margin:14px 0;padding:11px 15px;background:var(--panel2);border-left:3px solid var(--brand2);border-radius:0 8px 8px 0;color:var(--muted);font-size:13px}
+table{width:100%;border-collapse:collapse;font-size:12.5px;margin:12px 0 18px;display:block;overflow-x:auto}
+th{text-align:left;color:var(--muted);font-size:11.5px;padding:9px 10px;border-bottom:1px solid var(--line);white-space:nowrap;background:var(--panel2)}
+td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top;min-width:90px}
+tr:last-child td{border-bottom:0}
+tr:hover td{background:var(--panel2)}
+code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:12px;background:var(--code-bg);padding:1px 5px;border-radius:4px}
+pre.code{background:var(--code-bg);border:1px solid var(--line);border-radius:9px;padding:14px 16px;overflow:auto;font:12px/1.7 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre-wrap;word-break:break-word}
+pre.code code{background:none;padding:0;font-size:12px}
+ul{padding-left:22px}li{margin:5px 0}
+hr{border:0;border-top:1px solid var(--line);margin:26px 0}
+.meta{font-size:12px;color:var(--muted);margin-top:30px;border-top:1px solid var(--line);padding-top:14px}
+@media(max-width:900px){.wrap{grid-template-columns:1fr;padding:16px}.toc{position:static;max-height:none}article{padding:20px}}
+@media print{.toc{display:none}.wrap{display:block;padding:0}article{border:0;padding:0}body{background:#fff;color:#000}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="toc"><b>目录</b><a href="#sec-1">1. 六步操作流程</a><a href="#sec-2">2. 通用运行项（9 项）</a><a href="#sec-3">3. 四个策略（逐参数定义）</a><a href="#sec-4">4. 六个因子（逐参数定义）</a><a href="#sec-5">5. 组合规则与分数合成</a><a href="#sec-6">6. 成本 / 仓位系数（10 项逐条定义）</a><a href="#sec-7">7. 可直接复制的调参配方</a><a href="#sec-8">8. 方案对比与参数网格</a><a href="#sec-9">9. 常见错误与排查</a><a href="#sec-10">10. 关键机制与边界</a><a href="#sec-11">11. 免责声明</a></nav>
+<article>
+<h1 id="sec-1">策略实验室操作手册</h1>
+<blockquote><strong>CryptoQuant Sim v1.1 · 基准 <code>docs/PRD.md</code> v1.1</strong>。本手册由 <code>scripts/build_lab_manual.py</code> 从 <code>quantbt/param_docs.py</code>、策略注册表、因子目录与 <code>DEFAULT_CONFIG</code> <strong>自动生成</strong>，请勿手工编辑；改定义请改源码后重新运行生成命令。</blockquote>
+<p>覆盖：4 个策略的全部 24 个参数、6 个因子的全部 14 个参数、3 种组合规则、10 个成本/仓位系数、9 个通用运行项，以及操作流程、配方与排错。</p>
+<pre class="code"><code>python scripts/web_console.py --port 8765   # 打开控制台 → 左侧「策略实验室」
+python scripts/build_lab_manual.py          # 重新生成本手册</code></pre><!-- bash -->
+<h2 id="sec-1">1. 六步操作流程</h2>
+<table><thead><tr><th>步骤</th><th>操作说明</th></tr></thead><tbody><tr><td>① 选策略</td><td>左侧「策略实验室」顶部下拉选择策略；切换会重置参数为该策略默认值。每个输入框下方的灰色小字就是该参数的定义。</td></tr><tr><td>② 勾因子</td><td>仅 factor_combo 显示因子库。勾选后点卡片标题展开，可改该因子的周期/阈值与权重系数；卡片内会显示公式与参数说明。</td></tr><tr><td>③ 设系数</td><td>「成本 / 仓位系数」区调手续费、滑点、调仓阈值、资金分配等；「数据 / 区间」区选数据与标的。</td></tr><tr><td>④ 运行</td><td>点「运行当前方案」立即跑一次；或先「加入对比清单」攒多个方案，再「运行全部对比」。日志区可核对实际执行的 CLI 命令。</td></tr><tr><td>⑤ 读结果</td><td>对比表并排显示总收益 / 夏普 / 最大回撤 / 交易数 / 手续费；点运行 ID 可跳到总览看权益曲线与逐笔成交。</td></tr><tr><td>⑥ 查手册</td><td>点「📖 操作手册」随时查看每个因子、策略、系数的完整定义；控制台「文档」页也有 LAB_MANUAL.md 全文。</td></tr></tbody></table>
+<p>界面分区：① 策略 / 因子 / 系数　② 成本 / 仓位系数　③ 数据 / 区间 / 研究选项　④ 运行与方案对比　⑤ 对比结果与参数网格　⑥ 运行日志（可核对实际 CLI 命令）。</p>
+<h2 id="sec-2">2. 通用运行项（9 项）</h2>
+<table><thead><tr><th>界面字段</th><th>定义</th><th>默认值 / 取值</th><th>CLI 等价</th></tr></thead><tbody><tr><td>策略</td><td>选择 4 个策略之一；切换后表单按 param_schema 自动重建并载入该策略默认值。</td><td>factor_combo（控制台默认）</td><td>--strategy</td></tr><tr><td>标的（逗号分隔）</td><td>回测标的列表，必须与所选 CSV 的 symbol 列取值完全一致。</td><td>BTC/USDT,ETH/USDT</td><td>--symbols BTC/USDT,ETH/USDT</td></tr><tr><td>周期</td><td>K 线周期，用于合成数据生成与时间网格校验；真实 CSV 的 bar 必须与该周期对齐（UTC、15m 对齐到 :00/:15/:30/:45）。</td><td>15m，可选 1m/3m/5m/15m/30m/1h/2h/4h/6h/8h/12h/1d</td><td>--interval 15m</td></tr><tr><td>数据 CSV</td><td>项目内 CSV 路径；留空则使用内置合成数据（报告中标注 synthetic，禁止用于投资结论）。路径必须存在且位于项目目录内。</td><td>data/real/BTC_ETH_15m_2025-01.csv（2025-01 官方归档，5952 行）</td><td>--data-path</td></tr><tr><td>合成数据 bar 数</td><td>合成数据每标的生成的 bar 数，仅在留空数据 CSV 时生效；服务端会钳制到 [100, 50000]。</td><td>2000</td><td>--bars 2000</td></tr><tr><td>方案名称</td><td>对比结果表里的标签，只影响展示，不进入回测配置哈希。</td><td>策略名 + 当前时间</td><td>（无）</td></tr><tr><td>Walk-forward</td><td>滚动训练/样本外切分（含 purge 与 embargo），结果写入 research.walkforward，用于检验参数是否过拟合。</td><td>关闭</td><td>--walk-forward</td></tr><tr><td>成本压力</td><td>把手续费与滑点按 0.5x / 1x / 2x / 4x 同时缩放重跑，结果写入 research.cost_stress，检验策略对交易成本的敏感度。</td><td>关闭</td><td>--cost-stress</td></tr><tr><td>参数网格 JSON</td><td>形如 {"entry_threshold":[0.1,0.3]} 的组合字典，每个组合单独跑一次并单独计算 config_hash；结果表按夏普降序展示。</td><td>空</td><td>--grid '{"weight":[0.5,0.9]}' --run-grid</td></tr></tbody></table>
+<h2 id="sec-3">3. 四个策略（逐参数定义）</h2>
+<h3 id="sec-4">3.1 <code>atr_breakout</code> — Donchian 突破 + ATR 止损</h3>
+<p>收盘突破前 N 根高点入场，跌破前 M 根低点或 ATR 跟踪止损离场。只做多。</p>
+<table><thead><tr><th>项目</th><th>内容</th></tr></thead><tbody><tr><td>入场条件</td><td>close &gt; prior_high（前 entry_window 根最高价，不含当前 bar）→ LONG，同时设 stop = close - atr_stop_mult × ATR。</td></tr><tr><td>离场条件</td><td>close &lt; prior_low（前 exit_window 根最低价）或 close &lt; stop → FLAT。</td></tr><tr><td>持仓方向</td><td>只做多（LONG / FLAT）</td></tr><tr><td>预热长度</td><td>max(entry_window, exit_window, atr_period) + 5（默认参数下 = 29 根 bar，预热期只发 FLAT）</td></tr><tr><td>取值约束</td><td>三个窗口均为 int &gt;= 2；atr_stop_mult &gt; 0；weight ∈ (0,1]</td></tr></tbody></table>
+<p><strong>参数</strong></p>
+<table><thead><tr><th>参数</th><th>定义（界面灰色小字同此）</th><th>默认值</th><th>类型</th></tr></thead><tbody><tr><td>entry_window</td><td>入场通道回看窗口（int &gt;= 2），默认 24。调大 → 突破更难、信号更少但更强。</td><td>24</td><td>int</td></tr><tr><td>exit_window</td><td>离场通道回看窗口（int &gt;= 2），默认 12。调小 → 止损/离场更贴近近期低点、更灵敏。</td><td>12</td><td>int</td></tr><tr><td>atr_period</td><td>ATR（真实波幅）周期（int &gt;= 2），默认 14。</td><td>14</td><td>int</td></tr><tr><td>atr_stop_mult</td><td>止损距离 = atr_stop_mult × ATR（&gt;0），默认 2.5。调大 → 止损更宽、单笔亏损可能更大但不易被震出。</td><td>2.5</td><td>float</td></tr><tr><td>weight</td><td>信号目标仓位权重 (0,1]，默认 0.95。</td><td>0.95</td><td>float</td></tr></tbody></table>
+<h3 id="sec-4">3.2 <code>bb_rsi_reversion</code> — 布林带 + RSI 均值回归</h3>
+<p>价格触及布林下轨且 RSI 超卖时买入，回到中轨或 RSI 修复时离场。只做多。</p>
+<table><thead><tr><th>项目</th><th>内容</th></tr></thead><tbody><tr><td>入场条件</td><td>close &lt;= mean - k*std 且 RSI &lt; rsi_oversold → 发出 LONG。</td></tr><tr><td>离场条件</td><td>持仓中 close &gt;= mean（中轨）或 RSI &gt;= rsi_exit → 发出 FLAT。</td></tr><tr><td>持仓方向</td><td>只做多（LONG / FLAT）</td></tr><tr><td>预热长度</td><td>max(period, rsi_period) + 10（默认参数下 = 30 根 bar，预热期只发 FLAT）</td></tr><tr><td>取值约束</td><td>period/rsi_period 为 int &gt;= 2；k &gt; 0；0 &lt;= rsi_oversold &lt; rsi_exit &lt;= 100；weight ∈ (0,1]</td></tr></tbody></table>
+<p><strong>参数</strong></p>
+<table><thead><tr><th>参数</th><th>定义（界面灰色小字同此）</th><th>默认值</th><th>类型</th></tr></thead><tbody><tr><td>period</td><td>布林带滚动窗口（int &gt;= 2），默认 20。</td><td>20</td><td>int</td></tr><tr><td>k</td><td>带宽倍数（&gt;0），默认 2.0。调大 → 下轨更低、入场条件更苛刻、交易更少。</td><td>2.0</td><td>float</td></tr><tr><td>rsi_period</td><td>RSI 周期（int &gt;= 2），默认 14。</td><td>14</td><td>int</td></tr><tr><td>rsi_oversold</td><td>超卖阈值，需满足 0 &lt;= rsi_oversold &lt; rsi_exit &lt;= 100，默认 32。调高 → 更容易触发买入。</td><td>32.0</td><td>float</td></tr><tr><td>rsi_exit</td><td>RSI 离场阈值，默认 55。调低 → 更早止盈、持仓更短。</td><td>55.0</td><td>float</td></tr><tr><td>weight</td><td>信号目标仓位权重 (0,1]，默认 0.90。</td><td>0.9</td><td>float</td></tr></tbody></table>
+<h3 id="sec-4">3.3 <code>ema_trend</code> — EMA 金叉趋势</h3>
+<p>经典的快慢均线金叉/死叉系统，可选 ADX 震荡过滤。只做多。</p>
+<table><thead><tr><th>项目</th><th>内容</th></tr></thead><tbody><tr><td>入场条件</td><td>上一根 diff&lt;=0 且当前 diff&gt;0（金叉），并且 use_adx_filter=False 或 ADX&gt;=adx_min → 发出 LONG。</td></tr><tr><td>离场条件</td><td>上一根 diff&gt;=0 且当前 diff&lt;0（死叉）→ 发出 FLAT；持仓期间每根 bar 持续发 LONG。</td></tr><tr><td>持仓方向</td><td>只做多（LONG / FLAT）</td></tr><tr><td>预热长度</td><td>slow + 20（默认参数下 = 68 根 bar，预热期只发 FLAT）</td></tr><tr><td>取值约束</td><td>1 &lt;= fast &lt; slow（均为 int）；adx_min &gt;= 0；weight ∈ (0,1]</td></tr></tbody></table>
+<p><strong>参数</strong></p>
+<table><thead><tr><th>参数</th><th>定义（界面灰色小字同此）</th><th>默认值</th><th>类型</th></tr></thead><tbody><tr><td>fast</td><td>快线 EMA 周期（int），必须满足 1 &lt;= fast &lt; slow。默认 12。</td><td>12</td><td>int</td></tr><tr><td>slow</td><td>慢线 EMA 周期（int），决定趋势尺度与预热长度。默认 48。</td><td>48</td><td>int</td></tr><tr><td>use_adx_filter</td><td>是否启用 ADX 趋势强度过滤。True 时只有 ADX&gt;=adx_min 的金叉才开仓，可避开震荡市假突破。默认 True。</td><td>true</td><td>bool</td></tr><tr><td>adx_min</td><td>ADX 门槛（&gt;=0）。调高 → 只在强趋势开仓、交易更少；调低 → 更敏感、假信号更多。默认 20。注意 ADX 周期在实现中固定为 14，不可调。</td><td>20.0</td><td>float</td></tr><tr><td>weight</td><td>信号目标仓位权重 (0,1]，默认 0.95。之后还会被 max_position_weight 截断、被 equal_weight 按标的数均分。</td><td>0.95</td><td>float</td></tr></tbody></table>
+<h3 id="sec-4">3.4 <code>factor_combo</code> — 可插拔因子组合</h3>
+<p>把任意勾选的因子各自打成 [-1,+1] 的分数，按组合规则合成一个综合分数，再用开/平仓阈值转成目标仓位。唯一可发 SHORT 信号的策略。</p>
+<table><thead><tr><th>项目</th><th>内容</th></tr></thead><tbody><tr><td>入场条件</td><td>空仓时综合分数 &gt;= entry_threshold → LONG；若 allow_short_signals=True 且分数 &lt;= -entry_threshold → SHORT。</td></tr><tr><td>离场条件</td><td>多头时分数 &lt;= exit_threshold → FLAT；空头时分数 &gt;= -exit_threshold → FLAT；否则维持原方向。</td></tr><tr><td>持仓方向</td><td>默认只做多；allow_short_signals 与 cost.allow_short 同时为真时可做空</td></tr><tr><td>预热长度</td><td>max(所有已选因子 warmup) + 5（默认参数下 = 55 根 bar，预热期只发 FLAT）</td></tr><tr><td>取值约束</td><td>0 &lt;= exit_threshold &lt;= entry_threshold &lt;= 1 且 entry_threshold &gt; 0；weight ∈ (0,1]；factors 非空且不重复</td></tr></tbody></table>
+<p><strong>参数</strong></p>
+<table><thead><tr><th>参数</th><th>定义（界面灰色小字同此）</th><th>默认值</th><th>类型</th></tr></thead><tbody><tr><td>factors</td><td>启用的因子名列表，非空、不可重复。至少保留一个方向型因子，只勾 adx_gate 不会开仓。</td><td>["ema_trend", "rsi_reversion", "momentum"]</td><td>factor_list</td></tr><tr><td>factor_params</td><td>按因子名索引的参数覆盖表，例如 {"bollinger":{"k":1.5}}；未写的字段用该因子默认值。填写未知因子或未知字段都会报错。</td><td>{}</td><td>factor_params</td></tr><tr><td>weights</td><td>按因子名索引的权重系数，仅 weighted 规则生效，未写视为 1.0。允许负数（可反转因子方向），分母用权重绝对值之和。</td><td>{}</td><td>weights</td></tr><tr><td>rule</td><td>组合规则：weighted（加权平均）/ vote（多空票数差）/ any（取绝对值最大的分数）。详见手册「组合规则」。</td><td>"weighted"</td><td>enum</td></tr><tr><td>entry_threshold</td><td>开仓阈值 (0,1]，需 &gt;= exit_threshold。调高 → 只在强信号开仓、交易更少；调低 → 更频繁。默认 0.20。</td><td>0.2</td><td>float</td></tr><tr><td>exit_threshold</td><td>平仓阈值 [0, entry_threshold]，默认 0.0（分数转负即离场）。调高会提前离场；它与 entry_threshold 之间形成滞回区间，可抑制反复开平。</td><td>0.0</td><td>float</td></tr><tr><td>weight</td><td>信号目标仓位权重 (0,1]，默认 0.90。</td><td>0.9</td><td>float</td></tr><tr><td>allow_short_signals</td><td>允许负分触发 SHORT 信号。⚠ 这是策略层开关，还需 cost.allow_short=True 才会真正成交，否则 SHORT 会被降级为 FLAT。默认 False。</td><td>false</td><td>bool</td></tr></tbody></table>
+<p>默认因子集：<code>["ema_trend", "rsi_reversion", "momentum"]</code>；切换策略会重置为该策略默认值，手填 <code>--params</code> 时注意因子名不可重复。</p>
+<h2 id="sec-4">4. 六个因子（逐参数定义）</h2>
+<p>每个因子输出一个 <code>[-1, +1]</code> 的分数：<code>+1</code> 最强看多、<code>-1</code> 最强看空、<code>0</code> 中性。所有指标增量式计算，只读已经收盘的 bar。</p>
+<h3 id="sec-5">4.1 <code>ema_trend</code> — EMA 趋势（趋势跟随）</h3>
+<p>快慢两条指数均线之差，按收盘价的一定百分比归一化，得到趋势方向与强度的连续分数。正分看多、负分看空。</p>
+<pre class="code"><code>score = clamp((EMA_fast - EMA_slow) / (close * scale_pct / 100), -1, +1)</code></pre><!-- text -->
+<table><thead><tr><th>项目</th><th>内容</th></tr></thead><tbody><tr><td>分数范围</td><td>[-1, +1]，0 表示两条均线重合</td></tr><tr><td>预热长度</td><td>slow + 2</td></tr><tr><td>默认参数</td><td>{"fast": 12, "slow": 48, "scale_pct": 0.5}</td></tr><tr><td>是否方向因子</td><td>是</td></tr><tr><td>注意事项</td><td>参数校验要求 fast &lt; slow 且所有数值 &gt; 0；在窄幅震荡里会频繁穿零，适合与 adx_gate 搭配。</td></tr></tbody></table>
+<p><strong>参数</strong></p>
+<table><thead><tr><th>参数</th><th>定义</th><th>默认值</th></tr></thead><tbody><tr><td>fast</td><td>快线 EMA 周期（单位：bar）。越小越灵敏、噪声越多；必须小于 slow。默认 12。</td><td>12</td></tr><tr><td>slow</td><td>慢线 EMA 周期，决定趋势观察尺度，同时决定该因子的预热长度 slow+2。默认 48。</td><td>48</td></tr><tr><td>scale_pct</td><td>归一化分母占收盘价的百分比。价差达到 close×scale_pct% 时分数饱和到 ±1；调小会让分数更容易打满、更激进。默认 0.5（0.5% 价差即满分）。</td><td>0.5</td></tr></tbody></table>
+<h3 id="sec-5">4.2 <code>rsi_reversion</code> — RSI 均值回归（均值回归）</h3>
+<p>RSI 相对 50 中轴的反向偏离：超卖给正分（买），超卖给负分。属于逆势因子。</p>
+<pre class="code"><code>score = clamp((50 - RSI) / (50 - oversold), -1, +1)；RSI = oversold 时恰为 +1</code></pre><!-- text -->
+<table><thead><tr><th>项目</th><th>内容</th></tr></thead><tbody><tr><td>分数范围</td><td>[-1, +1]，+1 超卖、-1 超买</td></tr><tr><td>预热长度</td><td>period + 3</td></tr><tr><td>默认参数</td><td>{"period": 14, "oversold": 32.0, "overbought": 68.0}</td></tr><tr><td>是否方向因子</td><td>是</td></tr><tr><td>注意事项</td><td>overbought 目前是校验用参数，不是打分参数；想让超买侧更敏感请调 oversold 或权重。</td></tr></tbody></table>
+<p><strong>参数</strong></p>
+<table><thead><tr><th>参数</th><th>定义</th><th>默认值</th></tr></thead><tbody><tr><td>period</td><td>RSI 计算周期（单位：bar），默认 14；预热长度 period+3。</td><td>14</td></tr><tr><td>oversold</td><td>超卖阈值，取值 (0,50)。同时是归一化基准：RSI 跌到该值时分数达到 +1。默认 32。</td><td>32.0</td></tr><tr><td>overbought</td><td>超买阈值，取值 (50,100)。⚠ 当前实现只用它校验 0&lt;oversold&lt;50&lt;overbought&lt;100，不参与分数计算；单独调它不会改变回测结果。默认 68。</td><td>68.0</td></tr></tbody></table>
+<h3 id="sec-5">4.3 <code>bollinger</code> — 布林带位置（均值回归）</h3>
+<p>收盘价在滚动窗口中的 z-score 取负号：价格越偏离均值，反向押注越强。</p>
+<pre class="code"><code>z = (close - mean) / std;  score = clamp(-z / k, -1, +1)；std≈0 时记 0</code></pre><!-- text -->
+<table><thead><tr><th>项目</th><th>内容</th></tr></thead><tbody><tr><td>分数范围</td><td>[-1, +1]，跌破下轨为正、突破上轨为负</td></tr><tr><td>预热长度</td><td>period + 2</td></tr><tr><td>默认参数</td><td>{"period": 20, "k": 2.0}</td></tr><tr><td>是否方向因子</td><td>是</td></tr><tr><td>注意事项</td><td>窗口是等权滚动窗口而非 EMA；波动率骤降时 std≈0，该因子会退化为 0 分。</td></tr></tbody></table>
+<p><strong>参数</strong></p>
+<table><thead><tr><th>参数</th><th>定义</th><th>默认值</th></tr></thead><tbody><tr><td>period</td><td>滚动均值/标准差的窗口长度（单位：bar），默认 20；预热长度 period+2。</td><td>20</td></tr><tr><td>k</td><td>标准差倍数，也是分数的缩放除数。k 越大分数越温和、越不易饱和；k=2 时 ±2σ 对应 ∓1。默认 2.0。</td><td>2.0</td></tr></tbody></table>
+<h3 id="sec-5">4.4 <code>momentum</code> — ROC 动量（趋势跟随）</h3>
+<p>过去 period 根 bar 的累计涨跌幅（ROC），正分代表上涨动能。</p>
+<pre class="code"><code>roc = (close / close[-period] - 1) * 100 (%);  score = clamp(roc / scale_pct, -1, +1)</code></pre><!-- text -->
+<table><thead><tr><th>项目</th><th>内容</th></tr></thead><tbody><tr><td>分数范围</td><td>[-1, +1]，涨幅达到 scale_pct% 时饱和为 +1</td></tr><tr><td>预热长度</td><td>period + 2</td></tr><tr><td>默认参数</td><td>{"period": 20, "scale_pct": 2.0}</td></tr><tr><td>是否方向因子</td><td>是</td></tr><tr><td>注意事项</td><td>与 ema_trend 同属趋势族，同时启用会高度相关，建议用 weights 降低其中一个的话语权。</td></tr></tbody></table>
+<p><strong>参数</strong></p>
+<table><thead><tr><th>参数</th><th>定义</th><th>默认值</th></tr></thead><tbody><tr><td>period</td><td>回看 bar 数，内部保留 period+1 个收盘价，默认 20；越大越偏中长周期。</td><td>20</td></tr><tr><td>scale_pct</td><td>涨跌幅归一化尺度（百分点）。roc 等于该值时分数为 +1；调小更敏感。默认 2.0（2% 涨幅即满分）。</td><td>2.0</td></tr></tbody></table>
+<h3 id="sec-5">4.5 <code>donchian</code> — Donchian 通道突破（突破）</h3>
+<p>用「上一根 bar 之前」的窗口高低点判断突破：突破前高给 +1、跌破前低给 -1，通道内部按所处位置线性给分。</p>
+<pre class="code"><code>close&gt;prior_high → +1；close&lt;prior_low → -1；否则 clamp((close-mid)/(span/2), -1, +1)，mid=(high+low)/2、span=high-low</code></pre><!-- text -->
+<table><thead><tr><th>项目</th><th>内容</th></tr></thead><tbody><tr><td>分数范围</td><td>[-1, +1]（大量 bar 会取到 ±1 的边界值）</td></tr><tr><td>预热长度</td><td>period + 2</td></tr><tr><td>默认参数</td><td>{"period": 24}</td></tr><tr><td>是否方向因子</td><td>是</td></tr><tr><td>注意事项</td><td>代码刻意先读 prior window 再 update 当前 bar，若把当前 bar 计入窗口会造成「突破恒成立」的前视偏差。窗口必须先填满，首次有效分数会更晚。</td></tr></tbody></table>
+<p><strong>参数</strong></p>
+<table><thead><tr><th>参数</th><th>定义</th><th>默认值</th></tr></thead><tbody><tr><td>period</td><td>通道回看窗口（单位：bar），默认 24；预热长度 period+2。</td><td>24</td></tr></tbody></table>
+<h3 id="sec-5">4.6 <code>adx_gate</code> — ADX 趋势强度门控（门控（非方向））</h3>
+<p>不产生方向，只输出一个 0~1 的 gate 乘数：ADX 低于门槛判定为震荡，把组合后的综合分数整体降权。</p>
+<pre class="code"><code>gate = 1（ADX 未就绪或 ADX &gt;= adx_min）否则 weak_multiplier；score 恒为 0；最终 composite = clamp(raw_score × Π gate, -1, +1)</code></pre><!-- text -->
+<table><thead><tr><th>项目</th><th>内容</th></tr></thead><tbody><tr><td>分数范围</td><td>score 恒为 0；gate ∈ (0, 1]</td></tr><tr><td>预热长度</td><td>period × 2 + 2</td></tr><tr><td>默认参数</td><td>{"period": 14, "adx_min": 20.0, "weak_multiplier": 0.25}</td></tr><tr><td>是否方向因子</td><td>否（门控，只降权）</td></tr><tr><td>注意事项</td><td>它是乘性门控，不参与 weighted 的分子、也不参与 vote 的票数；只勾它一个因子时不会开仓（没有方向分数）。多个门控会连乘。</td></tr></tbody></table>
+<p><strong>参数</strong></p>
+<table><thead><tr><th>参数</th><th>定义</th><th>默认值</th></tr></thead><tbody><tr><td>period</td><td>ADX 计算周期，默认 14；预热长度 period×2+2。</td><td>14</td></tr><tr><td>adx_min</td><td>趋势强度门槛。ADX ≥ 该值不降权，低于该值视为震荡市。默认 20。</td><td>20.0</td></tr><tr><td>weak_multiplier</td><td>弱趋势时的降权系数，取值 (0,1]。默认 0.25，即震荡市把综合分数打 2.5 折，从而更难越过开仓阈值。</td><td>0.25</td></tr></tbody></table>
+<h2 id="sec-5">5. 组合规则与分数合成</h2>
+<p>综合分 = 规则合成结果 × 所有门控因子的 <code>gate</code> 连乘，最后 clamp 到 <code>[-1,+1]</code>；与 <code>entry_threshold</code> / <code>exit_threshold</code> 比较的是这个最终值。</p>
+<table><thead><tr><th>规则</th><th>公式</th><th>含义</th><th>适用场景</th></tr></thead><tbody><tr><td>weighted</td><td>score = Σ(w_i × s_i) / Σ|w_i|</td><td>每个因子按权重系数贡献分数；权重越大话语权越大。分母取权重绝对值之和，因此权重整体放大不会改变结果，只有相对比例有意义。</td><td>想精细控制因子话语权、做因子权重研究时用。负权重可反转某因子方向。</td></tr><tr><td>vote</td><td>score = (正分数个数 - 负分数个数) / 参与打分的因子数</td><td>只看符号不看强度；分数恰为 0 的因子不投票但仍计入分母。权重系数在 vote 下完全不生效。</td><td>因子量纲/尺度不统一，或想避免单个极端因子主导时用。</td></tr><tr><td>any</td><td>score = argmax(|s_i|) 对应的 s_i</td><td>取绝对值最大的那个因子的分数，其余因子（除门控外）被忽略；权重系数同样不生效。</td><td>想让「任一因子发出强信号」即可开仓时用，配合较高 entry_threshold 可过滤噪声。</td></tr></tbody></table>
+<p><strong>从分数到成交的完整链路</strong>（任何一步都可能让信号不产生订单）：</p>
+<pre class="code"><code>因子分数 [-1,+1] → 组合规则 → × gate → clamp → 与 entry/exit_threshold 比较 → Signal(target_weight)
+  → min(target_weight, max_position_weight) → equal_weight 时 ÷ 标的数 → 目标名义额
+  → |目标-当前| &lt; max(min_notional, equity×rebalance_threshold_bps/10000) 则丢弃
+  → Order → 下一根 bar 撮合（next_open / close 参考价 + bps 滑点 + 双边手续费）→ Fill → Trade</code></pre><!-- text -->
+<h2 id="sec-6">6. 成本 / 仓位系数（10 项逐条定义）</h2>
+<h3 id="sec-7">6.1 <code>fee_taker_bps</code></h3>
+<p>Taker 手续费率，单位基点（1 bps = 0.01%）。买入与卖出双边各收一次。</p>
+<table><thead><tr><th>项目</th><th>内容</th></tr></thead><tbody><tr><td>计算 / 生效公式</td><td>fee = 成交名义额 × fee_taker_bps / 10000；买入扣 notional+fee，卖出收 notional-fee</td></tr><tr><td>调整后的影响</td><td>调高 → 总手续费上升、高频/高换手策略收益下降最明显。</td></tr><tr><td>取值范围与默认</td><td>&gt;= 0，控制台 0~200，默认 10（0.10%）（当前默认 <code>10.0</code>）</td></tr><tr><td>CLI 等价</td><td>--fee-bps</td></tr><tr><td>注意</td><td>—</td></tr></tbody></table>
+<h3 id="sec-7">6.2 <code>fee_maker_bps</code></h3>
+<p>Maker 手续费率（bps）。⚠ 当前撮合模型 BarFillHandler 只按 taker 费率计费，这是预留字段。</p>
+<table><thead><tr><th>项目</th><th>内容</th></tr></thead><tbody><tr><td>计算 / 生效公式</td><td>（当前未参与成交计算）</td></tr><tr><td>调整后的影响</td><td>现阶段改动不会影响回测结果，请勿用它做成本敏感性分析。</td></tr><tr><td>取值范围与默认</td><td>&gt;= 0，默认 10（当前默认 <code>10.0</code>）</td></tr><tr><td>CLI 等价</td><td>--maker-bps</td></tr><tr><td>注意</td><td>预留字段；成本压力测试 cost_stress 只缩放 fee_taker_bps / fee_maker_bps / slippage_bps 三者，实盘撮合仍只计 taker。</td></tr></tbody></table>
+<h3 id="sec-7">6.3 <code>slippage_bps</code></h3>
+<p>滑点，单位基点。买单上抬、卖单下压参考价，随后把成交价钳制在该 bar 的 high/low 之内。</p>
+<table><thead><tr><th>项目</th><th>内容</th></tr></thead><tbody><tr><td>计算 / 生效公式</td><td>raw = ref × (1 ± slippage_bps/10000)；price = clamp(raw, bar.low, bar.high)</td></tr><tr><td>调整后的影响</td><td>调高 → 入场更贵、离场更便宜，交易越多侵蚀越大；钳制意味着极端 bar 内实际滑点可能小于设定值。</td></tr><tr><td>取值范围与默认</td><td>&gt;= 0，控制台 0~200，默认 5（0.05%）（当前默认 <code>5.0</code>）</td></tr><tr><td>CLI 等价</td><td>--slip-bps</td></tr><tr><td>注意</td><td>报告里每笔 fill 的 slippage_bps 是钳制后按 ref 反算的实际值，不一定等于设定值。</td></tr></tbody></table>
+<h3 id="sec-7">6.4 <code>initial_cash</code></h3>
+<p>账户起始现金（USDT），也是权益曲线与回撤计算的基准。</p>
+<table><thead><tr><th>项目</th><th>内容</th></tr></thead><tbody><tr><td>计算 / 生效公式</td><td>equity = cash + Σ(持仓数量 × 收盘价)，逐 bar 校验恒等式</td></tr><tr><td>调整后的影响</td><td>只改变绝对金额与 min_notional/调仓阈值的相对比例；收益率、夏普、回撤比例基本不变。</td></tr><tr><td>取值范围与默认</td><td>&gt; 0，默认 10000（当前默认 <code>10000.0</code>）</td></tr><tr><td>CLI 等价</td><td>--initial-cash</td></tr><tr><td>注意</td><td>—</td></tr></tbody></table>
+<h3 id="sec-7">6.5 <code>max_position_weight</code></h3>
+<p>单个标的目标仓位占权益的上限，截断策略发来的 target_weight。</p>
+<table><thead><tr><th>项目</th><th>内容</th></tr></thead><tbody><tr><td>计算 / 生效公式</td><td>target_w = min(signal.target_weight, max_position_weight)，随后若 equal_weight 再除以标的数</td></tr><tr><td>调整后的影响</td><td>调低 → 仓位更轻、收益与回撤同步缩小；调高 → 更激进。</td></tr><tr><td>取值范围与默认</td><td>(0, 1]，默认 0.95（当前默认 <code>0.95</code>）</td></tr><tr><td>CLI 等价</td><td>--max-position-weight</td></tr><tr><td>注意</td><td>它是权益比例，不是杠杆倍数；本系统不允许现金为负。</td></tr></tbody></table>
+<h3 id="sec-7">6.6 <code>min_notional</code></h3>
+<p>单笔订单最小名义成交额（USDT），低于此值直接拒单；同时是调仓阈值的下限。</p>
+<table><thead><tr><th>项目</th><th>内容</th></tr></thead><tbody><tr><td>计算 / 生效公式</td><td>if notional &lt; min_notional → 拒单；threshold = max(min_notional, equity × rebalance_threshold_bps / 10000)</td></tr><tr><td>调整后的影响</td><td>调高 → 小额调仓被吞掉、成交数减少；过小会产生大量碎单。</td></tr><tr><td>取值范围与默认</td><td>&gt;= 0，默认 10（当前默认 <code>10.0</code>）</td></tr><tr><td>CLI 等价</td><td>--min-notional</td></tr><tr><td>注意</td><td>即使把 rebalance_threshold_bps 设为 0，min_notional 仍会拦住小额订单。</td></tr></tbody></table>
+<h3 id="sec-7">6.7 <code>rebalance_threshold_bps</code></h3>
+<p>调仓死区，单位「权益的基点」。目标名义额与当前名义额之差的绝对值小于阈值就不下单。</p>
+<table><thead><tr><th>项目</th><th>内容</th></tr></thead><tbody><tr><td>计算 / 生效公式</td><td>delta = 目标名义额 - 当前名义额；if |delta| &lt; max(min_notional, equity × bps/10000) → 不下单</td></tr><tr><td>调整后的影响</td><td>调小 → 价格轻微波动就调仓、换手率和手续费上升；调大 → 持仓更钝化、跟踪目标权重更慢。默认 100 bps = 权益的 1%。</td></tr><tr><td>取值范围与默认</td><td>[0, 10000]，默认 100（当前默认 <code>100.0</code>）</td></tr><tr><td>CLI 等价</td><td>--rebalance-bps</td></tr><tr><td>注意</td><td>这是参数网格里常见的待优化项；把它设成 0 并不等于「每根 bar 都调」，仍受 min_notional 约束。</td></tr></tbody></table>
+<h3 id="sec-7">6.8 <code>position_sizing</code></h3>
+<p>多标的资金分配方式。策略对每根 bar 的每个标的都会独立发信号，因此必须明确目标权重是「组合级」还是「单标的级」。</p>
+<table><thead><tr><th>项目</th><th>内容</th></tr></thead><tbody><tr><td>计算 / 生效公式</td><td>equal_weight: target_w /= 标的数；per_symbol: 不除（legacy 行为）</td></tr><tr><td>调整后的影响</td><td>equal_weight 下双标的各占约一半，消除超配与现金不足拒单；per_symbol 会请求约 N 倍权益并产生大量拒单（缺陷 D-08 的复现开关）。</td></tr><tr><td>取值范围与默认</td><td>equal_weight | per_symbol，默认 equal_weight（当前默认 <code>"equal_weight"</code>）</td></tr><tr><td>CLI 等价</td><td>--position-sizing</td></tr><tr><td>注意</td><td>验收 F-22 用同 seed 双标的实测：per_symbol 出现 158 次现金拒单，equal_weight 降到 0。除非专门复现该缺陷，请保持默认。</td></tr></tbody></table>
+<h3 id="sec-7">6.9 <code>fill_price</code></h3>
+<p>成交参考价模式。信号在 N 收盘产生，订单在 N+1 根 bar 撮合，永远不使用信号当根的价格。</p>
+<table><thead><tr><th>项目</th><th>内容</th></tr></thead><tbody><tr><td>计算 / 生效公式</td><td>next_open: ref = bar.open，fill.ts = bar.open_time；close: ref = bar.close，fill.ts = bar.close_time</td></tr><tr><td>调整后的影响</td><td>close 模式把成交推迟到下一根 bar 的收盘价近似，成交序列与持仓时长都会变；成本模型其余部分完全相同。</td></tr><tr><td>取值范围与默认</td><td>next_open | close，默认 next_open（当前默认 <code>"next_open"</code>）</td></tr><tr><td>CLI 等价</td><td>--fill-price</td></tr><tr><td>注意</td><td>D-09 曾修复 close 模式把成交时间戳错标在开盘的问题；回测与 paper 共用同一 handler，两种模式信号序列一致。</td></tr></tbody></table>
+<h3 id="sec-7">6.10 <code>allow_short</code></h3>
+<p>撮合层做空总开关。关闭时 SHORT 信号被降级为 FLAT，且卖出数量不能超过当前持仓。</p>
+<table><thead><tr><th>项目</th><th>内容</th></tr></thead><tbody><tr><td>计算 / 生效公式</td><td>if direction == SHORT and not allow_short → direction = FLAT；SELL 时 qty = min(qty, 持有量)</td></tr><tr><td>调整后的影响</td><td>开启后，factor_combo 的负分信号才能真正建立空头仓位；其他三个策略本身不发 SHORT，开启也无效。</td></tr><tr><td>取值范围与默认</td><td>True / False，默认 False（当前默认 <code>false</code>）</td></tr><tr><td>CLI 等价</td><td>--allow-short（布尔开关，无参数值）</td></tr><tr><td>注意</td><td>需要两层同时打开：策略层 allow_short_signals=True + 成本层 allow_short=True。</td></tr></tbody></table>
+<h2 id="sec-7">7. 可直接复制的调参配方</h2>
+<p>把下面 <code>--params</code> 的 JSON 粘到 CLI，或在实验室里照着勾选；配方只用于演示参数如何组合，不构成任何投资建议。</p>
+<h3 id="sec-8">A · 保守趋势（只做强趋势）</h3>
+<p>单一趋势因子 + 门控，高开仓阈值 + 滞回区间，交易少、过滤震荡。</p>
+<pre class="code"><code>python -m quantbt.cli backtest --config config/backtest.example.json \
+  --strategy factor_combo --bars 2000 \
+  --params &#x27;{&quot;factors&quot;:[&quot;ema_trend&quot;,&quot;adx_gate&quot;],&quot;rule&quot;:&quot;weighted&quot;,&quot;entry_threshold&quot;:0.35,&quot;exit_threshold&quot;:0.05,&quot;weights&quot;:{&quot;ema_trend&quot;:1.0},&quot;factor_params&quot;:{&quot;ema_trend&quot;:{&quot;fast&quot;:12,&quot;slow&quot;:48},&quot;adx_gate&quot;:{&quot;adx_min&quot;:25,&quot;weak_multiplier&quot;:0.2}}}&#x27; \
+  -o artifacts/lab_manual_recipe</code></pre><!-- bash -->
+<p>成本系数建议：默认成本；可把 rebalance_threshold_bps 调到 200 降低换手。</p>
+<h3 id="sec-8">B · 均值回归双因子投票</h3>
+<p>两个逆势因子投票；注意 vote 下 weights 不生效，想让 RSI 话语权更大请改用 weighted。</p>
+<pre class="code"><code>python -m quantbt.cli backtest --config config/backtest.example.json \
+  --strategy factor_combo --bars 2000 \
+  --params &#x27;{&quot;factors&quot;:[&quot;rsi_reversion&quot;,&quot;bollinger&quot;],&quot;rule&quot;:&quot;vote&quot;,&quot;entry_threshold&quot;:0.15,&quot;exit_threshold&quot;:0.0,&quot;weights&quot;:{&quot;rsi_reversion&quot;:2.0},&quot;factor_params&quot;:{&quot;bollinger&quot;:{&quot;k&quot;:1.5}}}&#x27; \
+  -o artifacts/lab_manual_recipe</code></pre><!-- bash -->
+<p>成本系数建议：fee_taker_bps=20、slippage_bps=8 用于检验成本敏感度。</p>
+<h3 id="sec-8">C · 突破 + 动量（最强信号）</h3>
+<p>any 只取绝对值最大的分数，配合 0.5 阈值只做强突破。</p>
+<pre class="code"><code>python -m quantbt.cli backtest --config config/backtest.example.json \
+  --strategy factor_combo --bars 2000 \
+  --params &#x27;{&quot;factors&quot;:[&quot;donchian&quot;,&quot;momentum&quot;],&quot;rule&quot;:&quot;any&quot;,&quot;entry_threshold&quot;:0.5,&quot;exit_threshold&quot;:0.1,&quot;factor_params&quot;:{&quot;donchian&quot;:{&quot;period&quot;:24},&quot;momentum&quot;:{&quot;period&quot;:20,&quot;scale_pct&quot;:2.0}}}&#x27; \
+  -o artifacts/lab_manual_recipe</code></pre><!-- bash -->
+<p>成本系数建议：max_position_weight=0.8 控制单笔暴露。</p>
+<h3 id="sec-8">D · 允许做空（两层开关都要开）</h3>
+<p>加权综合分为负且低于 -entry_threshold 时建立空头；趋势与回归因子互相制衡。</p>
+<pre class="code"><code>python -m quantbt.cli backtest --config config/backtest.example.json \
+  --strategy factor_combo --bars 2000 \
+  --params &#x27;{&quot;factors&quot;:[&quot;ema_trend&quot;,&quot;rsi_reversion&quot;],&quot;rule&quot;:&quot;weighted&quot;,&quot;entry_threshold&quot;:0.2,&quot;weight&quot;:0.9,&quot;allow_short_signals&quot;:true}&#x27; \
+  -o artifacts/lab_manual_recipe</code></pre><!-- bash -->
+<p>成本系数建议：allow_short=true（否则 SHORT 被降级为 FLAT）。</p>
+<h2 id="sec-8">8. 方案对比与参数网格</h2>
+<ul><li><strong>加入对比清单 → 运行全部对比</strong>：把多套参数攒起来顺序执行，结果表并排比较总收益 / 夏普 / 最大回撤 / 交易数 / 手续费；点运行 ID 可跳到总览看权益曲线与逐笔成交。</li><li><strong>参数网格</strong>：填 <code>{"entry_threshold":[0.1,0.3]}</code> 这类 JSON，服务端转成 <code>--grid ... --run-grid</code>。每个组合单独跑一次并单独计算 <code>config_hash</code>，结果表按夏普降序；网格里某组参数非法会单列显示失败原因，不影响其他组。</li><li><strong>Walk-forward / 成本压力</strong>：分别检验样本外稳健性与成本敏感度，结果写入 <code>result.json</code> 的 <code>research</code> 字段。</li></ul>
+<blockquote>网格按样本内夏普排序，本质是在挑最会过拟合的参数。请配合 walk-forward 与成本压力一起看，不要把榜首组合直接当成可交易结论。</blockquote>
+<h2 id="sec-9">9. 常见错误与排查</h2>
+<table><thead><tr><th>报错 / 现象</th><th>原因</th><th>处理</th></tr></thead><tbody><tr><td>factor_combo: factors must be a non-empty list</td><td>一个因子都没勾</td><td>至少勾选一个方向型因子；只勾 adx_gate 虽不报此错但永远不会开仓</td></tr><tr><td>factor_combo: unknown factor 'xxx'</td><td>因子名写错或引用了已删除的因子</td><td>从因子目录 6 个名字里选：ema_trend / rsi_reversion / bollinger / momentum / donchian / adx_gate</td></tr><tr><td>factor_combo: duplicate factors</td><td>factors 列表里出现重复项</td><td>去掉重复；界面勾选不会产生重复，手填 --params 时要注意</td></tr><tr><td>factor_combo: rule must be weighted / vote / any</td><td>组合规则取值非法</td><td>只用这三个字符串，大小写敏感</td></tr><tr><td>factor_combo: need 0 &lt;= exit_threshold &lt;= entry_threshold &lt;= 1</td><td>阈值越界或平仓阈值高于开仓阈值</td><td>把 exit_threshold 调到 &lt;= entry_threshold，且 entry_threshold &gt; 0</td></tr><tr><td>factor ema_trend: require fast &lt; slow</td><td>快线周期不小于慢线</td><td>把 fast 调小或 slow 调大</td></tr><tr><td>factor rsi_reversion: need 0 &lt; oversold &lt; 50 &lt; overbought &lt; 100</td><td>RSI 阈值区间非法</td><td>oversold 在 (0,50)、overbought 在 (50,100)</td></tr><tr><td>ema_trend: fast/slow must be ints / period must be int &gt;= 2</td><td>周期填了小数或字符串</td><td>周期类参数必须是整数</td></tr><tr><td>unsupported interval / data path must be an existing file inside the project</td><td>周期或 CSV 路径非法</td><td>周期用下拉里的值；CSV 必须是项目目录内已存在的文件</td></tr><tr><td>运行成功但交易数为 0</td><td>常见三类：预热期太长、开仓阈值过高、只勾了门控因子</td><td>先用默认参数跑通，再逐项收紧；查看 signals.jsonl 里 factor score 的量级</td></tr><tr><td>大量 insufficient cash 拒单</td><td>误设 position_sizing=per_symbol 或仓位上限过高</td><td>改回 equal_weight；这是缺陷 D-08 的 legacy 行为</td></tr></tbody></table>
+<h2 id="sec-10">10. 关键机制与边界</h2>
+<ul><li>因子分数统一钳制在 [-1, +1]；门控因子分数恒为 0，只通过 gate 乘数影响综合分。</li><li>综合分先按规则合成，再乘以所有门控的连乘 gate，最后 clamp 到 [-1,+1]；与 entry_threshold / exit_threshold 比较的是这个最终值。</li><li>target_weight 到成交还有三段：max_position_weight 截断 → equal_weight 按标的数均分 → 调仓死区过滤；任一环节都可能让信号不产生订单。</li><li>所有指标都是增量式、只吃已可见的 bar；信号在 N 收盘产生、N+1 开盘成交，末根 bar 的信号被丢弃，结构上无法读到未来数据。</li><li>每次运行的配置会写入 config_hash；参数网格里每个组合单独计算哈希，便于追溯与复现。</li><li>内置合成数据只用于功能验证；严肃结论请接交易所官方归档（见 docs/DATA_SOURCES.md）。撮合保真度为 BAR_APPROX，不是 tick/L2。</li></ul>
+<h2 id="sec-11">11. 免责声明</h2>
+<p>以上内容基于公开数据和量化分析，仅供参考，不构成投资建议。市场有风险，投资需谨慎。任何投资决策应结合个人风险承受能力、资金状况和投资目标独立判断，必要时咨询持牌专业机构。过往表现不预示未来收益。本系统零真实下单、零 API Key、零交易账户；paper 模式只产生信号与本地模拟持仓。</p>
+<hr>
+<p>相关文档：<code>docs/PRD.md</code>（验收基准）· <code>docs/USAGE.md</code> §11（CLI 等价写法）· <code>docs/DATA_SOURCES.md</code>（可靠数据）· <code>docs/ACCEPTANCE.md</code>（逐条验收结果）。</p>
+<div class="meta">由 <code>scripts/build_lab_manual.py</code> 从代码定义自动生成 · CryptoQuant Sim v1.1 · 零真实下单</div>
+</article>
+</div>
+</body>
+</html>

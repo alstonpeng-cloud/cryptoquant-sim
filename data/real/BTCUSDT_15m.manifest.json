@@ -1,0 +1,28 @@
+{
+  "source": "binance-public-archive",
+  "symbol": "BTC/USDT",
+  "exchange_symbol": "BTCUSDT",
+  "interval": "15m",
+  "months": [
+    "2025-01"
+  ],
+  "provenance": [
+    {
+      "month": "2025-01",
+      "file": "BTCUSDT-15m-2025-01.zip",
+      "sha256": "e2070d7dfd1ad7ade38589fdaa44366f9bd686fa750259a56b39111f7f49ae73",
+      "rows": "2976"
+    }
+  ],
+  "rows": 2976,
+  "rejected_rows": 0,
+  "missing_bars_estimated": 0,
+  "timestamp_units_detected": [
+    "us"
+  ],
+  "timestamp_output_unit": "milliseconds",
+  "first_open_time": 1735689600000,
+  "last_open_time": 1738367100000,
+  "timezone": "UTC",
+  "imported_at_utc": "2026-11-29T11:04:19.760707+00:00"
+}

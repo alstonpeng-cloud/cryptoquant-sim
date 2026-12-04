@@ -1,0 +1,44 @@
+{
+  "mode": "PAPER_SIGNAL_ONLY",
+  "note": "simulated positions only, never sent anywhere",
+  "snapshot": {
+    "cash": 9872.988,
+    "positions": {
+      "ETH/USDT": {
+        "symbol": "ETH/USDT",
+        "qty": 0.0,
+        "avg_price": 0.0,
+        "realized_pnl": -156.4503295904356,
+        "opened_ts": 1735757100000,
+        "last_ts": 1735777800000
+      },
+      "BTC/USDT": {
+        "symbol": "BTC/USDT",
+        "qty": 0.0,
+        "avg_price": 0.0,
+        "realized_pnl": 29.438328622121837,
+        "opened_ts": 1735781400000,
+        "last_ts": 1735794000000
+      }
+    },
+    "fills": 4,
+    "trades": 2
+  },
+  "metrics": {
+    "total_return": -0.0127012,
+    "annual_return": -0.89348855,
+    "volatility": 0.31928012,
+    "sharpe": -6.889323,
+    "sortino": -8.620532,
+    "max_drawdown": 0.03643687,
+    "calmar": -24.52155,
+    "win_rate": 0.5,
+    "profit_factor": 0.188164,
+    "trade_count": 2,
+    "total_fees": 35.663311,
+    "avg_holding_bars": 18.5,
+    "exposure_ratio": 0.185,
+    "final_equity": 9872.987999,
+    "bars": 200
+  }
+}

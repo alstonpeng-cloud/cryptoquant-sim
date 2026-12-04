@@ -1,0 +1,3 @@
+trade_id,symbol,direction,entry_utc,exit_utc,entry_price,exit_price,qty,gross_pnl,fees,net_pnl,net_pnl_pct,holding_bars,exit_reason
+T000001,ETH/USDT,LONG,2025-01-01 18:45:00 UTC,2025-01-02 00:30:00 UTC,1937.585153,1907.787934,4.65036483,-138.5679,17.8824,-156.4503,-1.7363,23,signal
+T000002,BTC/USDT,LONG,2025-01-02 01:30:00 UTC,2025-01-02 05:00:00 UTC,29452.303612,29609.147972,0.30105802,47.2193,17.7809,29.4383,0.3320,14,signal

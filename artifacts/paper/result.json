@@ -1,0 +1,5289 @@
+{
+  "meta": {
+    "generated_at": "2026-11-29T10:13:14Z",
+    "config_hash": "b888e84191a1486e",
+    "mode": "paper",
+    "engine_version": "1.0.0",
+    "symbols": [
+      "BTC/USDT",
+      "ETH/USDT"
+    ],
+    "interval": "15m",
+    "data_source": "synthetic:seed=7",
+    "data_is_synthetic": true,
+    "data_warning": "SYNTHETIC DATA — generated for functional verification only, NOT real BTC/ETH market history. Do not use for investment conclusions.",
+    "start_utc": "2025-01-01 00:00:00 UTC",
+    "end_utc": "2025-01-03 01:45:00 UTC",
+    "start_beijing": "2025-01-01 08:00:00 UTC+8",
+    "end_beijing": "2025-01-03 09:45:00 UTC+8",
+    "bar_count": 400,
+    "fill_model": "bar_next_open",
+    "fidelity": "BAR_APPROX",
+    "fidelity_note": "Bar-level next-open approximation. 15m is intraday medium frequency, NOT HFT; no L2 book, queue position or latency model.",
+    "cost_assumption": {
+      "fee_taker_bps": 10.0,
+      "slippage_bps": 5.0,
+      "min_notional": 10.0,
+      "fill_price": "next_open",
+      "note": "Research assumptions, not actual exchange fees; recalibrate before live use."
+    },
+    "strategy": {
+      "name": "bb_rsi_reversion",
+      "params": {
+        "period": 20,
+        "k": 2.0,
+        "rsi_period": 14,
+        "rsi_oversold": 32.0,
+        "rsi_exit": 55.0,
+        "weight": 0.9
+      }
+    },
+    "paper_mode": "replay",
+    "safety": {
+      "static_scan_violations": 0,
+      "network": "public market-data GET only",
+      "real_orders": 0,
+      "assertion": "SafetyGuard.assert_paper_only() PASSED"
+    }
+  },
+  "metrics": {
+    "total_return": -0.0127012,
+    "annual_return": -0.89348855,
+    "volatility": 0.31928012,
+    "sharpe": -6.889323,
+    "sortino": -8.620532,
+    "max_drawdown": 0.03643687,
+    "calmar": -24.52155,
+    "win_rate": 0.5,
+    "profit_factor": 0.188164,
+    "trade_count": 2,
+    "total_fees": 35.663311,
+    "avg_holding_bars": 18.5,
+    "exposure_ratio": 0.185,
+    "final_equity": 9872.987999,
+    "bars": 200
+  },
+  "summary": {
+    "mode": "paper",
+    "bars": 400,
+    "signals": 400,
+    "fills": 4,
+    "trades": 2,
+    "metrics": {
+      "total_return": -0.0127012,
+      "annual_return": -0.89348855,
+      "volatility": 0.31928012,
+      "sharpe": -6.889323,
+      "sortino": -8.620532,
+      "max_drawdown": 0.03643687,
+      "calmar": -24.52155,
+      "win_rate": 0.5,
+      "profit_factor": 0.188164,
+      "trade_count": 2,
+      "total_fees": 35.663311,
+      "avg_holding_bars": 18.5,
+      "exposure_ratio": 0.185,
+      "final_equity": 9872.987999,
+      "bars": 200
+    }
+  },
+  "signals": [
+    {
+      "ts": 1735690499999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "warmup",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735690499999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "warmup",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735691399999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "warmup",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735691399999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "warmup",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735692299999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "warmup",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735692299999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "warmup",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735693199999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "warmup",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735693199999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "warmup",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735694099999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "warmup",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735694099999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "warmup",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735694999999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "warmup",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735694999999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "warmup",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735695899999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "warmup",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735695899999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "warmup",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735696799999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "warmup",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735696799999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "warmup",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735697699999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "warmup",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735697699999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "warmup",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735698599999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "warmup",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735698599999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "warmup",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735699499999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "warmup",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735699499999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "warmup",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735700399999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "warmup",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735700399999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "warmup",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735701299999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "warmup",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735701299999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "warmup",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735702199999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "warmup",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735702199999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "warmup",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735703099999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "warmup",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735703099999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "warmup",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735703999999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "warmup",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735703999999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "warmup",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735704899999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "warmup",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735704899999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "warmup",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735705799999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "warmup",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735705799999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "warmup",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735706699999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "warmup",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735706699999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "warmup",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735707599999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "warmup",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735707599999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "warmup",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735708499999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "warmup",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735708499999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "warmup",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735709399999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "warmup",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735709399999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "warmup",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735710299999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "warmup",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735710299999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "warmup",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735711199999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "warmup",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735711199999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "warmup",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735712099999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "warmup",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735712099999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "warmup",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735712999999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "warmup",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735712999999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "warmup",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735713899999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "warmup",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735713899999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "warmup",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735714799999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "warmup",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735714799999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "warmup",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735715699999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "warmup",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735715699999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "warmup",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735716599999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735716599999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735717499999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735717499999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735718399999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735718399999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735719299999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735719299999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735720199999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735720199999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735721099999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735721099999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735721999999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735721999999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735722899999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735722899999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735723799999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735723799999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735724699999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735724699999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735725599999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735725599999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735726499999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735726499999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735727399999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735727399999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735728299999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735728299999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735729199999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735729199999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735730099999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735730099999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735730999999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735730999999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735731899999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735731899999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735732799999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735732799999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735733699999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735733699999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735734599999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735734599999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735735499999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735735499999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735736399999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735736399999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735737299999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735737299999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735738199999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735738199999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735739099999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735739099999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735739999999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735739999999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735740899999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735740899999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735741799999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735741799999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735742699999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735742699999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735743599999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735743599999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735744499999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735744499999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735745399999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735745399999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735746299999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735746299999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735747199999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735747199999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735748099999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735748099999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735748999999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735748999999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735749899999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735749899999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735750799999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735750799999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735751699999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735751699999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735752599999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735752599999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735753499999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735753499999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735754399999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735754399999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735755299999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735755299999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735756199999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735756199999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735757099999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735757099999,
+      "symbol": "ETH/USDT",
+      "direction": "LONG",
+      "target_weight": 0.9,
+      "reason": "lower band + RSI oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735757999999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735757999999,
+      "symbol": "ETH/USDT",
+      "direction": "LONG",
+      "target_weight": 0.9,
+      "reason": "hold reversion",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735758899999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735758899999,
+      "symbol": "ETH/USDT",
+      "direction": "LONG",
+      "target_weight": 0.9,
+      "reason": "hold reversion",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735759799999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735759799999,
+      "symbol": "ETH/USDT",
+      "direction": "LONG",
+      "target_weight": 0.9,
+      "reason": "hold reversion",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735760699999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735760699999,
+      "symbol": "ETH/USDT",
+      "direction": "LONG",
+      "target_weight": 0.9,
+      "reason": "hold reversion",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735761599999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735761599999,
+      "symbol": "ETH/USDT",
+      "direction": "LONG",
+      "target_weight": 0.9,
+      "reason": "hold reversion",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735762499999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735762499999,
+      "symbol": "ETH/USDT",
+      "direction": "LONG",
+      "target_weight": 0.9,
+      "reason": "hold reversion",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735763399999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735763399999,
+      "symbol": "ETH/USDT",
+      "direction": "LONG",
+      "target_weight": 0.9,
+      "reason": "hold reversion",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735764299999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735764299999,
+      "symbol": "ETH/USDT",
+      "direction": "LONG",
+      "target_weight": 0.9,
+      "reason": "hold reversion",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735765199999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735765199999,
+      "symbol": "ETH/USDT",
+      "direction": "LONG",
+      "target_weight": 0.9,
+      "reason": "hold reversion",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735766099999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735766099999,
+      "symbol": "ETH/USDT",
+      "direction": "LONG",
+      "target_weight": 0.9,
+      "reason": "hold reversion",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735766999999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735766999999,
+      "symbol": "ETH/USDT",
+      "direction": "LONG",
+      "target_weight": 0.9,
+      "reason": "hold reversion",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735767899999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735767899999,
+      "symbol": "ETH/USDT",
+      "direction": "LONG",
+      "target_weight": 0.9,
+      "reason": "hold reversion",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735768799999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735768799999,
+      "symbol": "ETH/USDT",
+      "direction": "LONG",
+      "target_weight": 0.9,
+      "reason": "hold reversion",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735769699999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735769699999,
+      "symbol": "ETH/USDT",
+      "direction": "LONG",
+      "target_weight": 0.9,
+      "reason": "hold reversion",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735770599999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735770599999,
+      "symbol": "ETH/USDT",
+      "direction": "LONG",
+      "target_weight": 0.9,
+      "reason": "hold reversion",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735771499999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735771499999,
+      "symbol": "ETH/USDT",
+      "direction": "LONG",
+      "target_weight": 0.9,
+      "reason": "hold reversion",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735772399999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735772399999,
+      "symbol": "ETH/USDT",
+      "direction": "LONG",
+      "target_weight": 0.9,
+      "reason": "hold reversion",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735773299999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735773299999,
+      "symbol": "ETH/USDT",
+      "direction": "LONG",
+      "target_weight": 0.9,
+      "reason": "hold reversion",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735774199999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735774199999,
+      "symbol": "ETH/USDT",
+      "direction": "LONG",
+      "target_weight": 0.9,
+      "reason": "hold reversion",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735775099999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735775099999,
+      "symbol": "ETH/USDT",
+      "direction": "LONG",
+      "target_weight": 0.9,
+      "reason": "hold reversion",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735775999999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735775999999,
+      "symbol": "ETH/USDT",
+      "direction": "LONG",
+      "target_weight": 0.9,
+      "reason": "hold reversion",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735776899999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735776899999,
+      "symbol": "ETH/USDT",
+      "direction": "LONG",
+      "target_weight": 0.9,
+      "reason": "hold reversion",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735777799999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735777799999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "mean reverted / RSI recovered",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735778699999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735778699999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735779599999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735779599999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735780499999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735780499999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735781399999,
+      "symbol": "BTC/USDT",
+      "direction": "LONG",
+      "target_weight": 0.9,
+      "reason": "lower band + RSI oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735781399999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735782299999,
+      "symbol": "BTC/USDT",
+      "direction": "LONG",
+      "target_weight": 0.9,
+      "reason": "hold reversion",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735782299999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735783199999,
+      "symbol": "BTC/USDT",
+      "direction": "LONG",
+      "target_weight": 0.9,
+      "reason": "hold reversion",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735783199999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735784099999,
+      "symbol": "BTC/USDT",
+      "direction": "LONG",
+      "target_weight": 0.9,
+      "reason": "hold reversion",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735784099999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735784999999,
+      "symbol": "BTC/USDT",
+      "direction": "LONG",
+      "target_weight": 0.9,
+      "reason": "hold reversion",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735784999999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735785899999,
+      "symbol": "BTC/USDT",
+      "direction": "LONG",
+      "target_weight": 0.9,
+      "reason": "hold reversion",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735785899999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735786799999,
+      "symbol": "BTC/USDT",
+      "direction": "LONG",
+      "target_weight": 0.9,
+      "reason": "hold reversion",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735786799999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735787699999,
+      "symbol": "BTC/USDT",
+      "direction": "LONG",
+      "target_weight": 0.9,
+      "reason": "hold reversion",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735787699999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735788599999,
+      "symbol": "BTC/USDT",
+      "direction": "LONG",
+      "target_weight": 0.9,
+      "reason": "hold reversion",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735788599999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735789499999,
+      "symbol": "BTC/USDT",
+      "direction": "LONG",
+      "target_weight": 0.9,
+      "reason": "hold reversion",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735789499999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735790399999,
+      "symbol": "BTC/USDT",
+      "direction": "LONG",
+      "target_weight": 0.9,
+      "reason": "hold reversion",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735790399999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735791299999,
+      "symbol": "BTC/USDT",
+      "direction": "LONG",
+      "target_weight": 0.9,
+      "reason": "hold reversion",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735791299999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735792199999,
+      "symbol": "BTC/USDT",
+      "direction": "LONG",
+      "target_weight": 0.9,
+      "reason": "hold reversion",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735792199999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735793099999,
+      "symbol": "BTC/USDT",
+      "direction": "LONG",
+      "target_weight": 0.9,
+      "reason": "hold reversion",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735793099999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735793999999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "mean reverted / RSI recovered",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735793999999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735794899999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735794899999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735795799999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735795799999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735796699999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735796699999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735797599999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735797599999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735798499999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735798499999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735799399999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735799399999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735800299999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735800299999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735801199999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735801199999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735802099999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735802099999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735802999999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735802999999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735803899999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735803899999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735804799999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735804799999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735805699999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735805699999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735806599999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735806599999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735807499999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735807499999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735808399999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735808399999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735809299999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735809299999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735810199999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735810199999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735811099999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735811099999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735811999999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735811999999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735812899999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735812899999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735813799999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735813799999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735814699999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735814699999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735815599999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735815599999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735816499999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735816499999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735817399999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735817399999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735818299999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735818299999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735819199999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735819199999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735820099999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735820099999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735820999999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735820999999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735821899999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735821899999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735822799999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735822799999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735823699999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735823699999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735824599999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735824599999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735825499999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735825499999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735826399999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735826399999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735827299999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735827299999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735828199999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735828199999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735829099999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735829099999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735829999999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735829999999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735830899999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735830899999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735831799999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735831799999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735832699999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735832699999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735833599999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735833599999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735834499999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735834499999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735835399999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735835399999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735836299999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735836299999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735837199999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735837199999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735838099999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735838099999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735838999999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735838999999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735839899999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735839899999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735840799999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735840799999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735841699999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735841699999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735842599999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735842599999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735843499999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735843499999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735844399999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735844399999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735845299999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735845299999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735846199999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735846199999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735847099999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735847099999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735847999999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735847999999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735848899999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735848899999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735849799999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735849799999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735850699999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735850699999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735851599999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735851599999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735852499999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735852499999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735853399999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735853399999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735854299999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735854299999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735855199999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735855199999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735856099999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735856099999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735856999999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735856999999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735857899999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735857899999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735858799999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735858799999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735859699999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735859699999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735860599999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735860599999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735861499999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735861499999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735862399999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735862399999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735863299999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735863299999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735864199999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735864199999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735865099999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735865099999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735865999999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735865999999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735866899999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735866899999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735867799999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735867799999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735868699999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735868699999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735869599999,
+      "symbol": "BTC/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    },
+    {
+      "ts": 1735869599999,
+      "symbol": "ETH/USDT",
+      "direction": "FLAT",
+      "target_weight": 0.0,
+      "reason": "wait for oversold",
+      "strategy": "bb_rsi_reversion",
+      "confidence": 1.0
+    }
+  ],
+  "fills": [
+    {
+      "id": "F000001",
+      "order_id": "O000001",
+      "ts": 1735757100000,
+      "symbol": "ETH/USDT",
+      "side": "BUY",
+      "qty": 4.650364826546068,
+      "price": 1937.5851534224998,
+      "notional": 9010.47784591386,
+      "fee": 9.01047784591386,
+      "slippage_bps": 4.999999999999449,
+      "ref_price": 1936.616845
+    },
+    {
+      "id": "F000002",
+      "order_id": "O000002",
+      "ts": 1735777800000,
+      "symbol": "ETH/USDT",
+      "side": "SELL",
+      "qty": 4.650364826546068,
+      "price": 1907.7879338475002,
+      "notional": 8871.90990407341,
+      "fee": 8.87190990407341,
+      "slippage_bps": 4.999999999998339,
+      "ref_price": 1908.742305
+    },
+    {
+      "id": "F000003",
+      "order_id": "O000003",
+      "ts": 1735781400000,
+      "symbol": "BTC/USDT",
+      "side": "BUY",
+      "qty": 0.30105801939557847,
+      "price": 29452.30361241,
+      "notional": 8866.852192189395,
+      "fee": 8.866852192189395,
+      "slippage_bps": 4.999999999999449,
+      "ref_price": 29437.58482
+    },
+    {
+      "id": "F000004",
+      "order_id": "O000004",
+      "ts": 1735794000000,
+      "symbol": "BTC/USDT",
+      "side": "SELL",
+      "qty": 0.3010580193955784,
+      "price": 29609.147972024002,
+      "notional": 8914.071444448153,
+      "fee": 8.914071444448153,
+      "slippage_bps": 4.999999999999449,
+      "ref_price": 29623.959952
+    }
+  ],
+  "trades": [
+    {
+      "trade_id": "T000001",
+      "symbol": "ETH/USDT",
+      "direction": "LONG",
+      "entry_ts": 1735757100000,
+      "exit_ts": 1735777800000,
+      "entry_price": 1937.5851534224998,
+      "exit_price": 1907.7879338475002,
+      "qty": 4.650364826546068,
+      "gross_pnl": -138.56794184044833,
+      "fees": 17.88238774998727,
+      "net_pnl": -156.4503295904356,
+      "net_pnl_pct": -1.7363155680071272,
+      "holding_bars": 23,
+      "exit_reason": "signal"
+    },
+    {
+      "trade_id": "T000002",
+      "symbol": "BTC/USDT",
+      "direction": "LONG",
+      "entry_ts": 1735781400000,
+      "exit_ts": 1735794000000,
+      "entry_price": 29452.30361241,
+      "exit_price": 29609.147972024002,
+      "qty": 0.3010580193955784,
+      "gross_pnl": 47.21925225875938,
+      "fees": 17.780923636637546,
+      "net_pnl": 29.438328622121837,
+      "net_pnl_pct": 0.33200427822687045,
+      "holding_bars": 14,
+      "exit_reason": "signal"
+    }
+  ],
+  "equity_curve": [
+    {
+      "ts": 1735690499999,
+      "cash": 10000.0,
+      "holdings_value": 0,
+      "equity": 10000.0,
+      "drawdown": 0.0
+    },
+    {
+      "ts": 1735691399999,
+      "cash": 10000.0,
+      "holdings_value": 0,
+      "equity": 10000.0,
+      "drawdown": 0.0
+    },
+    {
+      "ts": 1735692299999,
+      "cash": 10000.0,
+      "holdings_value": 0,
+      "equity": 10000.0,
+      "drawdown": 0.0
+    },
+    {
+      "ts": 1735693199999,
+      "cash": 10000.0,
+      "holdings_value": 0,
+      "equity": 10000.0,
+      "drawdown": 0.0
+    },
+    {
+      "ts": 1735694099999,
+      "cash": 10000.0,
+      "holdings_value": 0,
+      "equity": 10000.0,
+      "drawdown": 0.0
+    },
+    {
+      "ts": 1735694999999,
+      "cash": 10000.0,
+      "holdings_value": 0,
+      "equity": 10000.0,
+      "drawdown": 0.0
+    },
+    {
+      "ts": 1735695899999,
+      "cash": 10000.0,
+      "holdings_value": 0,
+      "equity": 10000.0,
+      "drawdown": 0.0
+    },
+    {
+      "ts": 1735696799999,
+      "cash": 10000.0,
+      "holdings_value": 0,
+      "equity": 10000.0,
+      "drawdown": 0.0
+    },
+    {
+      "ts": 1735697699999,
+      "cash": 10000.0,
+      "holdings_value": 0,
+      "equity": 10000.0,
+      "drawdown": 0.0
+    },
+    {
+      "ts": 1735698599999,
+      "cash": 10000.0,
+      "holdings_value": 0,
+      "equity": 10000.0,
+      "drawdown": 0.0
+    },
+    {
+      "ts": 1735699499999,
+      "cash": 10000.0,
+      "holdings_value": 0,
+      "equity": 10000.0,
+      "drawdown": 0.0
+    },
+    {
+      "ts": 1735700399999,
+      "cash": 10000.0,
+      "holdings_value": 0,
+      "equity": 10000.0,
+      "drawdown": 0.0
+    },
+    {
+      "ts": 1735701299999,
+      "cash": 10000.0,
+      "holdings_value": 0,
+      "equity": 10000.0,
+      "drawdown": 0.0
+    },
+    {
+      "ts": 1735702199999,
+      "cash": 10000.0,
+      "holdings_value": 0,
+      "equity": 10000.0,
+      "drawdown": 0.0
+    },
+    {
+      "ts": 1735703099999,
+      "cash": 10000.0,
+      "holdings_value": 0,
+      "equity": 10000.0,
+      "drawdown": 0.0
+    },
+    {
+      "ts": 1735703999999,
+      "cash": 10000.0,
+      "holdings_value": 0,
+      "equity": 10000.0,
+      "drawdown": 0.0
+    },
+    {
+      "ts": 1735704899999,
+      "cash": 10000.0,
+      "holdings_value": 0,
+      "equity": 10000.0,
+      "drawdown": 0.0
+    },
+    {
+      "ts": 1735705799999,
+      "cash": 10000.0,
+      "holdings_value": 0,
+      "equity": 10000.0,
+      "drawdown": 0.0
+    },
+    {
+      "ts": 1735706699999,
+      "cash": 10000.0,
+      "holdings_value": 0,
+      "equity": 10000.0,
+      "drawdown": 0.0
+    },
+    {
+      "ts": 1735707599999,
+      "cash": 10000.0,
+      "holdings_value": 0,
+      "equity": 10000.0,
+      "drawdown": 0.0
+    },
+    {
+      "ts": 1735708499999,
+      "cash": 10000.0,
+      "holdings_value": 0,
+      "equity": 10000.0,
+      "drawdown": 0.0
+    },
+    {
+      "ts": 1735709399999,
+      "cash": 10000.0,
+      "holdings_value": 0,
+      "equity": 10000.0,
+      "drawdown": 0.0
+    },
+    {
+      "ts": 1735710299999,
+      "cash": 10000.0,
+      "holdings_value": 0,
+      "equity": 10000.0,
+      "drawdown": 0.0
+    },
+    {
+      "ts": 1735711199999,
+      "cash": 10000.0,
+      "holdings_value": 0,
+      "equity": 10000.0,
+      "drawdown": 0.0
+    },
+    {
+      "ts": 1735712099999,
+      "cash": 10000.0,
+      "holdings_value": 0,
+      "equity": 10000.0,
+      "drawdown": 0.0
+    },
+    {
+      "ts": 1735712999999,
+      "cash": 10000.0,
+      "holdings_value": 0,
+      "equity": 10000.0,
+      "drawdown": 0.0
+    },
+    {
+      "ts": 1735713899999,
+      "cash": 10000.0,
+      "holdings_value": 0,
+      "equity": 10000.0,
+      "drawdown": 0.0
+    },
+    {
+      "ts": 1735714799999,
+      "cash": 10000.0,
+      "holdings_value": 0,
+      "equity": 10000.0,
+      "drawdown": 0.0
+    },
+    {
+      "ts": 1735715699999,
+      "cash": 10000.0,
+      "holdings_value": 0,
+      "equity": 10000.0,
+      "drawdown": 0.0
+    },
+    {
+      "ts": 1735716599999,
+      "cash": 10000.0,
+      "holdings_value": 0,
+      "equity": 10000.0,
+      "drawdown": 0.0
+    },
+    {
+      "ts": 1735717499999,
+      "cash": 10000.0,
+      "holdings_value": 0,
+      "equity": 10000.0,
+      "drawdown": 0.0
+    },
+    {
+      "ts": 1735718399999,
+      "cash": 10000.0,
+      "holdings_value": 0,
+      "equity": 10000.0,
+      "drawdown": 0.0
+    },
+    {
+      "ts": 1735719299999,
+      "cash": 10000.0,
+      "holdings_value": 0,
+      "equity": 10000.0,
+      "drawdown": 0.0
+    },
+    {
+      "ts": 1735720199999,
+      "cash": 10000.0,
+      "holdings_value": 0,
+      "equity": 10000.0,
+      "drawdown": 0.0
+    },
+    {
+      "ts": 1735721099999,
+      "cash": 10000.0,
+      "holdings_value": 0,
+      "equity": 10000.0,
+      "drawdown": 0.0
+    },
+    {
+      "ts": 1735721999999,
+      "cash": 10000.0,
+      "holdings_value": 0,
+      "equity": 10000.0,
+      "drawdown": 0.0
+    },
+    {
+      "ts": 1735722899999,
+      "cash": 10000.0,
+      "holdings_value": 0,
+      "equity": 10000.0,
+      "drawdown": 0.0
+    },
+    {
+      "ts": 1735723799999,
+      "cash": 10000.0,
+      "holdings_value": 0,
+      "equity": 10000.0,
+      "drawdown": 0.0
+    },
+    {
+      "ts": 1735724699999,
+      "cash": 10000.0,
+      "holdings_value": 0,
+      "equity": 10000.0,
+      "drawdown": 0.0
+    },
+    {
+      "ts": 1735725599999,
+      "cash": 10000.0,
+      "holdings_value": 0,
+      "equity": 10000.0,
+      "drawdown": 0.0
+    },
+    {
+      "ts": 1735726499999,
+      "cash": 10000.0,
+      "holdings_value": 0,
+      "equity": 10000.0,
+      "drawdown": 0.0
+    },
+    {
+      "ts": 1735727399999,
+      "cash": 10000.0,
+      "holdings_value": 0,
+      "equity": 10000.0,
+      "drawdown": 0.0
+    },
+    {
+      "ts": 1735728299999,
+      "cash": 10000.0,
+      "holdings_value": 0,
+      "equity": 10000.0,
+      "drawdown": 0.0
+    },
+    {
+      "ts": 1735729199999,
+      "cash": 10000.0,
+      "holdings_value": 0,
+      "equity": 10000.0,
+      "drawdown": 0.0
+    },
+    {
+      "ts": 1735730099999,
+      "cash": 10000.0,
+      "holdings_value": 0,
+      "equity": 10000.0,
+      "drawdown": 0.0
+    },
+    {
+      "ts": 1735730999999,
+      "cash": 10000.0,
+      "holdings_value": 0,
+      "equity": 10000.0,
+      "drawdown": 0.0
+    },
+    {
+      "ts": 1735731899999,
+      "cash": 10000.0,
+      "holdings_value": 0,
+      "equity": 10000.0,
+      "drawdown": 0.0
+    },
+    {
+      "ts": 1735732799999,
+      "cash": 10000.0,
+      "holdings_value": 0,
+      "equity": 10000.0,
+      "drawdown": 0.0
+    },
+    {
+      "ts": 1735733699999,
+      "cash": 10000.0,
+      "holdings_value": 0,
+      "equity": 10000.0,
+      "drawdown": 0.0
+    },
+    {
+      "ts": 1735734599999,
+      "cash": 10000.0,
+      "holdings_value": 0,
+      "equity": 10000.0,
+      "drawdown": 0.0
+    },
+    {
+      "ts": 1735735499999,
+      "cash": 10000.0,
+      "holdings_value": 0,
+      "equity": 10000.0,
+      "drawdown": 0.0
+    },
+    {
+      "ts": 1735736399999,
+      "cash": 10000.0,
+      "holdings_value": 0,
+      "equity": 10000.0,
+      "drawdown": 0.0
+    },
+    {
+      "ts": 1735737299999,
+      "cash": 10000.0,
+      "holdings_value": 0,
+      "equity": 10000.0,
+      "drawdown": 0.0
+    },
+    {
+      "ts": 1735738199999,
+      "cash": 10000.0,
+      "holdings_value": 0,
+      "equity": 10000.0,
+      "drawdown": 0.0
+    },
+    {
+      "ts": 1735739099999,
+      "cash": 10000.0,
+      "holdings_value": 0,
+      "equity": 10000.0,
+      "drawdown": 0.0
+    },
+    {
+      "ts": 1735739999999,
+      "cash": 10000.0,
+      "holdings_value": 0,
+      "equity": 10000.0,
+      "drawdown": 0.0
+    },
+    {
+      "ts": 1735740899999,
+      "cash": 10000.0,
+      "holdings_value": 0,
+      "equity": 10000.0,
+      "drawdown": 0.0
+    },
+    {
+      "ts": 1735741799999,
+      "cash": 10000.0,
+      "holdings_value": 0,
+      "equity": 10000.0,
+      "drawdown": 0.0
+    },
+    {
+      "ts": 1735742699999,
+      "cash": 10000.0,
+      "holdings_value": 0,
+      "equity": 10000.0,
+      "drawdown": 0.0
+    },
+    {
+      "ts": 1735743599999,
+      "cash": 10000.0,
+      "holdings_value": 0,
+      "equity": 10000.0,
+      "drawdown": 0.0
+    },
+    {
+      "ts": 1735744499999,
+      "cash": 10000.0,
+      "holdings_value": 0,
+      "equity": 10000.0,
+      "drawdown": 0.0
+    },
+    {
+      "ts": 1735745399999,
+      "cash": 10000.0,
+      "holdings_value": 0,
+      "equity": 10000.0,
+      "drawdown": 0.0
+    },
+    {
+      "ts": 1735746299999,
+      "cash": 10000.0,
+      "holdings_value": 0,
+      "equity": 10000.0,
+      "drawdown": 0.0
+    },
+    {
+      "ts": 1735747199999,
+      "cash": 10000.0,
+      "holdings_value": 0,
+      "equity": 10000.0,
+      "drawdown": 0.0
+    },
+    {
+      "ts": 1735748099999,
+      "cash": 10000.0,
+      "holdings_value": 0,
+      "equity": 10000.0,
+      "drawdown": 0.0
+    },
+    {
+      "ts": 1735748999999,
+      "cash": 10000.0,
+      "holdings_value": 0,
+      "equity": 10000.0,
+      "drawdown": 0.0
+    },
+    {
+      "ts": 1735749899999,
+      "cash": 10000.0,
+      "holdings_value": 0,
+      "equity": 10000.0,
+      "drawdown": 0.0
+    },
+    {
+      "ts": 1735750799999,
+      "cash": 10000.0,
+      "holdings_value": 0,
+      "equity": 10000.0,
+      "drawdown": 0.0
+    },
+    {
+      "ts": 1735751699999,
+      "cash": 10000.0,
+      "holdings_value": 0,
+      "equity": 10000.0,
+      "drawdown": 0.0
+    },
+    {
+      "ts": 1735752599999,
+      "cash": 10000.0,
+      "holdings_value": 0,
+      "equity": 10000.0,
+      "drawdown": 0.0
+    },
+    {
+      "ts": 1735753499999,
+      "cash": 10000.0,
+      "holdings_value": 0,
+      "equity": 10000.0,
+      "drawdown": 0.0
+    },
+    {
+      "ts": 1735754399999,
+      "cash": 10000.0,
+      "holdings_value": 0,
+      "equity": 10000.0,
+      "drawdown": 0.0
+    },
+    {
+      "ts": 1735755299999,
+      "cash": 10000.0,
+      "holdings_value": 0,
+      "equity": 10000.0,
+      "drawdown": 0.0
+    },
+    {
+      "ts": 1735756199999,
+      "cash": 10000.0,
+      "holdings_value": 0,
+      "equity": 10000.0,
+      "drawdown": 0.0
+    },
+    {
+      "ts": 1735757099999,
+      "cash": 10000.0,
+      "holdings_value": 0,
+      "equity": 10000.0,
+      "drawdown": 0.0
+    },
+    {
+      "ts": 1735757999999,
+      "cash": 980.5116762402267,
+      "holdings_value": 8989.196202679495,
+      "equity": 9969.707878919722,
+      "drawdown": -0.0030292121080277568
+    },
+    {
+      "ts": 1735758899999,
+      "cash": 980.5116762402267,
+      "holdings_value": 8950.298570214847,
+      "equity": 9930.810246455074,
+      "drawdown": -0.006918975354492596
+    },
+    {
+      "ts": 1735759799999,
+      "cash": 980.5116762402267,
+      "holdings_value": 8999.622771706,
+      "equity": 9980.134447946226,
+      "drawdown": -0.0019865552053773827
+    },
+    {
+      "ts": 1735760699999,
+      "cash": 980.5116762402267,
+      "holdings_value": 9005.73729924782,
+      "equity": 9986.248975488046,
+      "drawdown": -0.0013751024511954313
+    },
+    {
+      "ts": 1735761599999,
+      "cash": 980.5116762402267,
+      "holdings_value": 9012.579957662354,
+      "equity": 9993.09163390258,
+      "drawdown": -0.0006908366097418961
+    },
+    {
+      "ts": 1735762499999,
+      "cash": 980.5116762402267,
+      "holdings_value": 9020.807587729532,
+      "equity": 10001.319263969759,
+      "drawdown": 0.0
+    },
+    {
+      "ts": 1735763399999,
+      "cash": 980.5116762402267,
+      "holdings_value": 9005.465610983558,
+      "equity": 9985.977287223785,
+      "drawdown": -0.0015339953001245465
+    },
+    {
+      "ts": 1735764299999,
+      "cash": 980.5116762402267,
+      "holdings_value": 9031.425970354037,
+      "equity": 10011.937646594264,
+      "drawdown": 0.0
+    },
+    {
+      "ts": 1735765199999,
+      "cash": 980.5116762402267,
+      "holdings_value": 8948.54094157683,
+      "equity": 9929.052617817057,
+      "drawdown": -0.00827862015355263
+    },
+    {
+      "ts": 1735766099999,
+      "cash": 980.5116762402267,
+      "holdings_value": 8929.856217488426,
+      "equity": 9910.367893728653,
+      "drawdown": -0.010144864705600942
+    },
+    {
+      "ts": 1735766999999,
+      "cash": 980.5116762402267,
+      "holdings_value": 8844.822501594208,
+      "equity": 9825.334177834435,
+      "drawdown": -0.01863809737401889
+    },
+    {
+      "ts": 1735767899999,
+      "cash": 980.5116762402267,
+      "holdings_value": 8816.221553466461,
+      "equity": 9796.733229706688,
+      "drawdown": -0.02149478197767063
+    },
+    {
+      "ts": 1735768799999,
+      "cash": 980.5116762402267,
+      "holdings_value": 8725.754435015473,
+      "equity": 9706.2661112557,
+      "drawdown": -0.03053070705474714
+    },
+    {
+      "ts": 1735769699999,
+      "cash": 980.5116762402267,
+      "holdings_value": 8709.973984670733,
+      "equity": 9690.48566091096,
+      "drawdown": -0.032106870520977715
+    },
+    {
+      "ts": 1735770599999,
+      "cash": 980.5116762402267,
+      "holdings_value": 8666.622293229962,
+      "equity": 9647.13396947019,
+      "drawdown": -0.03643687066390888
+    },
+    {
+      "ts": 1735771499999,
+      "cash": 980.5116762402267,
+      "holdings_value": 8714.332399593468,
+      "equity": 9694.844075833695,
+      "drawdown": -0.031671548700509033
+    },
+    {
+      "ts": 1735772399999,
+      "cash": 980.5116762402267,
+      "holdings_value": 8728.354774865167,
+      "equity": 9708.866451105394,
+      "drawdown": -0.030270983119033423
+    },
+    {
+      "ts": 1735773299999,
+      "cash": 980.5116762402267,
+      "holdings_value": 8794.284568834422,
+      "equity": 9774.796245074649,
+      "drawdown": -0.023685864803630996
+    },
+    {
+      "ts": 1735774199999,
+      "cash": 980.5116762402267,
+      "holdings_value": 8778.629594633432,
+      "equity": 9759.141270873659,
+      "drawdown": -0.02524949561652523
+    },
+    {
+      "ts": 1735775099999,
+      "cash": 980.5116762402267,
+      "holdings_value": 8790.192931390691,
+      "equity": 9770.704607630918,
+      "drawdown": -0.024094540685179577
+    },
+    {
+      "ts": 1735775999999,
+      "cash": 980.5116762402267,
+      "holdings_value": 8829.116052504954,
+      "equity": 9809.627728745181,
+      "drawdown": -0.020206869538175964
+    },
+    {
+      "ts": 1735776899999,
+      "cash": 980.5116762402267,
+      "holdings_value": 8828.841890246606,
+      "equity": 9809.353566486832,
+      "drawdown": -0.020234253074512987
+    },
+    {
+      "ts": 1735777799999,
+      "cash": 980.5116762402267,
+      "holdings_value": 8876.689466044749,
+      "equity": 9857.201142284976,
+      "drawdown": -0.015455200558697535
+    },
+    {
+      "ts": 1735778699999,
+      "cash": 9843.549670409564,
+      "holdings_value": 0.0,
+      "equity": 9843.549670409564,
+      "drawdown": -0.01681872002488749
+    },
+    {
+      "ts": 1735779599999,
+      "cash": 9843.549670409564,
+      "holdings_value": 0.0,
+      "equity": 9843.549670409564,
+      "drawdown": -0.01681872002488749
+    },
+    {
+      "ts": 1735780499999,
+      "cash": 9843.549670409564,
+      "holdings_value": 0.0,
+      "equity": 9843.549670409564,
+      "drawdown": -0.01681872002488749
+    },
+    {
+      "ts": 1735781399999,
+      "cash": 9843.549670409564,
+      "holdings_value": 0.0,
+      "equity": 9843.549670409564,
+      "drawdown": -0.01681872002488749
+    },
+    {
+      "ts": 1735782299999,
+      "cash": 967.8306260279787,
+      "holdings_value": 8885.00592169323,
+      "equity": 9852.836547721208,
+      "drawdown": -0.015891139606445392
+    },
+    {
+      "ts": 1735783199999,
+      "cash": 967.8306260279787,
+      "holdings_value": 8892.719971967033,
+      "equity": 9860.550597995012,
+      "drawdown": -0.015120654357126284
+    },
+    {
+      "ts": 1735784099999,
+      "cash": 967.8306260279787,
+      "holdings_value": 8847.903898071585,
+      "equity": 9815.734524099564,
+      "drawdown": -0.01959691814115949
+    },
+    {
+      "ts": 1735784999999,
+      "cash": 967.8306260279787,
+      "holdings_value": 8854.876518912357,
+      "equity": 9822.707144940336,
+      "drawdown": -0.01890048743145123
+    },
+    {
+      "ts": 1735785899999,
+      "cash": 967.8306260279787,
+      "holdings_value": 8812.087348840407,
+      "equity": 9779.917974868385,
+      "drawdown": -0.02317430250924546
+    },
+    {
+      "ts": 1735786799999,
+      "cash": 967.8306260279787,
+      "holdings_value": 8836.974835058927,
+      "equity": 9804.805461086906,
+      "drawdown": -0.02068852132512211
+    },
+    {
+      "ts": 1735787699999,
+      "cash": 967.8306260279787,
+      "holdings_value": 8886.033038628479,
+      "equity": 9853.863664656457,
+      "drawdown": -0.015788550380313127
+    },
+    {
+      "ts": 1735788599999,
+      "cash": 967.8306260279787,
+      "holdings_value": 8919.818336457301,
+      "equity": 9887.64896248528,
+      "drawdown": -0.012414048957971935
+    },
+    {
+      "ts": 1735789499999,
+      "cash": 967.8306260279787,
+      "holdings_value": 8932.550265248221,
+      "equity": 9900.3808912762,
+      "drawdown": -0.011142374159312962
+    },
+    {
+      "ts": 1735790399999,
+      "cash": 967.8306260279787,
+      "holdings_value": 8922.614999273459,
+      "equity": 9890.445625301438,
+      "drawdown": -0.012134716134009738
+    },
+    {
+      "ts": 1735791299999,
+      "cash": 967.8306260279787,
+      "holdings_value": 8865.76390766762,
+      "equity": 9833.5945336956,
+      "drawdown": -0.017813046704234226
+    },
+    {
+      "ts": 1735792199999,
+      "cash": 967.8306260279787,
+      "holdings_value": 8903.180845504003,
+      "equity": 9871.011471531981,
+      "drawdown": -0.014075814296568345
+    },
+    {
+      "ts": 1735793099999,
+      "cash": 967.8306260279787,
+      "holdings_value": 8915.053761835487,
+      "equity": 9882.884387863465,
+      "drawdown": -0.012889938320250982
+    },
+    {
+      "ts": 1735793999999,
+      "cash": 967.8306260279787,
+      "holdings_value": 8921.525808088363,
+      "equity": 9889.356434116342,
+      "drawdown": -0.012243505383757625
+    },
+    {
+      "ts": 1735794899999,
+      "cash": 9872.987999031684,
+      "holdings_value": 0.0,
+      "equity": 9872.987999031684,
+      "drawdown": -0.013878397216131932
+    },
+    {
+      "ts": 1735795799999,
+      "cash": 9872.987999031684,
+      "holdings_value": 0.0,
+      "equity": 9872.987999031684,
+      "drawdown": -0.013878397216131932
+    },
+    {
+      "ts": 1735796699999,
+      "cash": 9872.987999031684,
+      "holdings_value": 0.0,
+      "equity": 9872.987999031684,
+      "drawdown": -0.013878397216131932
+    },
+    {
+      "ts": 1735797599999,
+      "cash": 9872.987999031684,
+      "holdings_value": 0.0,
+      "equity": 9872.987999031684,
+      "drawdown": -0.013878397216131932
+    },
+    {
+      "ts": 1735798499999,
+      "cash": 9872.987999031684,
+      "holdings_value": 0.0,
+      "equity": 9872.987999031684,
+      "drawdown": -0.013878397216131932
+    },
+    {
+      "ts": 1735799399999,
+      "cash": 9872.987999031684,
+      "holdings_value": 0.0,
+      "equity": 9872.987999031684,
+      "drawdown": -0.013878397216131932
+    },
+    {
+      "ts": 1735800299999,
+      "cash": 9872.987999031684,
+      "holdings_value": 0.0,
+      "equity": 9872.987999031684,
+      "drawdown": -0.013878397216131932
+    },
+    {
+      "ts": 1735801199999,
+      "cash": 9872.987999031684,
+      "holdings_value": 0.0,
+      "equity": 9872.987999031684,
+      "drawdown": -0.013878397216131932
+    },
+    {
+      "ts": 1735802099999,
+      "cash": 9872.987999031684,
+      "holdings_value": 0.0,
+      "equity": 9872.987999031684,
+      "drawdown": -0.013878397216131932
+    },
+    {
+      "ts": 1735802999999,
+      "cash": 9872.987999031684,
+      "holdings_value": 0.0,
+      "equity": 9872.987999031684,
+      "drawdown": -0.013878397216131932
+    },
+    {
+      "ts": 1735803899999,
+      "cash": 9872.987999031684,
+      "holdings_value": 0.0,
+      "equity": 9872.987999031684,
+      "drawdown": -0.013878397216131932
+    },
+    {
+      "ts": 1735804799999,
+      "cash": 9872.987999031684,
+      "holdings_value": 0.0,
+      "equity": 9872.987999031684,
+      "drawdown": -0.013878397216131932
+    },
+    {
+      "ts": 1735805699999,
+      "cash": 9872.987999031684,
+      "holdings_value": 0.0,
+      "equity": 9872.987999031684,
+      "drawdown": -0.013878397216131932
+    },
+    {
+      "ts": 1735806599999,
+      "cash": 9872.987999031684,
+      "holdings_value": 0.0,
+      "equity": 9872.987999031684,
+      "drawdown": -0.013878397216131932
+    },
+    {
+      "ts": 1735807499999,
+      "cash": 9872.987999031684,
+      "holdings_value": 0.0,
+      "equity": 9872.987999031684,
+      "drawdown": -0.013878397216131932
+    },
+    {
+      "ts": 1735808399999,
+      "cash": 9872.987999031684,
+      "holdings_value": 0.0,
+      "equity": 9872.987999031684,
+      "drawdown": -0.013878397216131932
+    },
+    {
+      "ts": 1735809299999,
+      "cash": 9872.987999031684,
+      "holdings_value": 0.0,
+      "equity": 9872.987999031684,
+      "drawdown": -0.013878397216131932
+    },
+    {
+      "ts": 1735810199999,
+      "cash": 9872.987999031684,
+      "holdings_value": 0.0,
+      "equity": 9872.987999031684,
+      "drawdown": -0.013878397216131932
+    },
+    {
+      "ts": 1735811099999,
+      "cash": 9872.987999031684,
+      "holdings_value": 0.0,
+      "equity": 9872.987999031684,
+      "drawdown": -0.013878397216131932
+    },
+    {
+      "ts": 1735811999999,
+      "cash": 9872.987999031684,
+      "holdings_value": 0.0,
+      "equity": 9872.987999031684,
+      "drawdown": -0.013878397216131932
+    },
+    {
+      "ts": 1735812899999,
+      "cash": 9872.987999031684,
+      "holdings_value": 0.0,
+      "equity": 9872.987999031684,
+      "drawdown": -0.013878397216131932
+    },
+    {
+      "ts": 1735813799999,
+      "cash": 9872.987999031684,
+      "holdings_value": 0.0,
+      "equity": 9872.987999031684,
+      "drawdown": -0.013878397216131932
+    },
+    {
+      "ts": 1735814699999,
+      "cash": 9872.987999031684,
+      "holdings_value": 0.0,
+      "equity": 9872.987999031684,
+      "drawdown": -0.013878397216131932
+    },
+    {
+      "ts": 1735815599999,
+      "cash": 9872.987999031684,
+      "holdings_value": 0.0,
+      "equity": 9872.987999031684,
+      "drawdown": -0.013878397216131932
+    },
+    {
+      "ts": 1735816499999,
+      "cash": 9872.987999031684,
+      "holdings_value": 0.0,
+      "equity": 9872.987999031684,
+      "drawdown": -0.013878397216131932
+    },
+    {
+      "ts": 1735817399999,
+      "cash": 9872.987999031684,
+      "holdings_value": 0.0,
+      "equity": 9872.987999031684,
+      "drawdown": -0.013878397216131932
+    },
+    {
+      "ts": 1735818299999,
+      "cash": 9872.987999031684,
+      "holdings_value": 0.0,
+      "equity": 9872.987999031684,
+      "drawdown": -0.013878397216131932
+    },
+    {
+      "ts": 1735819199999,
+      "cash": 9872.987999031684,
+      "holdings_value": 0.0,
+      "equity": 9872.987999031684,
+      "drawdown": -0.013878397216131932
+    },
+    {
+      "ts": 1735820099999,
+      "cash": 9872.987999031684,
+      "holdings_value": 0.0,
+      "equity": 9872.987999031684,
+      "drawdown": -0.013878397216131932
+    },
+    {
+      "ts": 1735820999999,
+      "cash": 9872.987999031684,
+      "holdings_value": 0.0,
+      "equity": 9872.987999031684,
+      "drawdown": -0.013878397216131932
+    },
+    {
+      "ts": 1735821899999,
+      "cash": 9872.987999031684,
+      "holdings_value": 0.0,
+      "equity": 9872.987999031684,
+      "drawdown": -0.013878397216131932
+    },
+    {
+      "ts": 1735822799999,
+      "cash": 9872.987999031684,
+      "holdings_value": 0.0,
+      "equity": 9872.987999031684,
+      "drawdown": -0.013878397216131932
+    },
+    {
+      "ts": 1735823699999,
+      "cash": 9872.987999031684,
+      "holdings_value": 0.0,
+      "equity": 9872.987999031684,
+      "drawdown": -0.013878397216131932
+    },
+    {
+      "ts": 1735824599999,
+      "cash": 9872.987999031684,
+      "holdings_value": 0.0,
+      "equity": 9872.987999031684,
+      "drawdown": -0.013878397216131932
+    },
+    {
+      "ts": 1735825499999,
+      "cash": 9872.987999031684,
+      "holdings_value": 0.0,
+      "equity": 9872.987999031684,
+      "drawdown": -0.013878397216131932
+    },
+    {
+      "ts": 1735826399999,
+      "cash": 9872.987999031684,
+      "holdings_value": 0.0,
+      "equity": 9872.987999031684,
+      "drawdown": -0.013878397216131932
+    },
+    {
+      "ts": 1735827299999,
+      "cash": 9872.987999031684,
+      "holdings_value": 0.0,
+      "equity": 9872.987999031684,
+      "drawdown": -0.013878397216131932
+    },
+    {
+      "ts": 1735828199999,
+      "cash": 9872.987999031684,
+      "holdings_value": 0.0,
+      "equity": 9872.987999031684,
+      "drawdown": -0.013878397216131932
+    },
+    {
+      "ts": 1735829099999,
+      "cash": 9872.987999031684,
+      "holdings_value": 0.0,
+      "equity": 9872.987999031684,
+      "drawdown": -0.013878397216131932
+    },
+    {
+      "ts": 1735829999999,
+      "cash": 9872.987999031684,
+      "holdings_value": 0.0,
+      "equity": 9872.987999031684,
+      "drawdown": -0.013878397216131932
+    },
+    {
+      "ts": 1735830899999,
+      "cash": 9872.987999031684,
+      "holdings_value": 0.0,
+      "equity": 9872.987999031684,
+      "drawdown": -0.013878397216131932
+    },
+    {
+      "ts": 1735831799999,
+      "cash": 9872.987999031684,
+      "holdings_value": 0.0,
+      "equity": 9872.987999031684,
+      "drawdown": -0.013878397216131932
+    },
+    {
+      "ts": 1735832699999,
+      "cash": 9872.987999031684,
+      "holdings_value": 0.0,
+      "equity": 9872.987999031684,
+      "drawdown": -0.013878397216131932
+    },
+    {
+      "ts": 1735833599999,
+      "cash": 9872.987999031684,
+      "holdings_value": 0.0,
+      "equity": 9872.987999031684,
+      "drawdown": -0.013878397216131932
+    },
+    {
+      "ts": 1735834499999,
+      "cash": 9872.987999031684,
+      "holdings_value": 0.0,
+      "equity": 9872.987999031684,
+      "drawdown": -0.013878397216131932
+    },
+    {
+      "ts": 1735835399999,
+      "cash": 9872.987999031684,
+      "holdings_value": 0.0,
+      "equity": 9872.987999031684,
+      "drawdown": -0.013878397216131932
+    },
+    {
+      "ts": 1735836299999,
+      "cash": 9872.987999031684,
+      "holdings_value": 0.0,
+      "equity": 9872.987999031684,
+      "drawdown": -0.013878397216131932
+    },
+    {
+      "ts": 1735837199999,
+      "cash": 9872.987999031684,
+      "holdings_value": 0.0,
+      "equity": 9872.987999031684,
+      "drawdown": -0.013878397216131932
+    },
+    {
+      "ts": 1735838099999,
+      "cash": 9872.987999031684,
+      "holdings_value": 0.0,
+      "equity": 9872.987999031684,
+      "drawdown": -0.013878397216131932
+    },
+    {
+      "ts": 1735838999999,
+      "cash": 9872.987999031684,
+      "holdings_value": 0.0,
+      "equity": 9872.987999031684,
+      "drawdown": -0.013878397216131932
+    },
+    {
+      "ts": 1735839899999,
+      "cash": 9872.987999031684,
+      "holdings_value": 0.0,
+      "equity": 9872.987999031684,
+      "drawdown": -0.013878397216131932
+    },
+    {
+      "ts": 1735840799999,
+      "cash": 9872.987999031684,
+      "holdings_value": 0.0,
+      "equity": 9872.987999031684,
+      "drawdown": -0.013878397216131932
+    },
+    {
+      "ts": 1735841699999,
+      "cash": 9872.987999031684,
+      "holdings_value": 0.0,
+      "equity": 9872.987999031684,
+      "drawdown": -0.013878397216131932
+    },
+    {
+      "ts": 1735842599999,
+      "cash": 9872.987999031684,
+      "holdings_value": 0.0,
+      "equity": 9872.987999031684,
+      "drawdown": -0.013878397216131932
+    },
+    {
+      "ts": 1735843499999,
+      "cash": 9872.987999031684,
+      "holdings_value": 0.0,
+      "equity": 9872.987999031684,
+      "drawdown": -0.013878397216131932
+    },
+    {
+      "ts": 1735844399999,
+      "cash": 9872.987999031684,
+      "holdings_value": 0.0,
+      "equity": 9872.987999031684,
+      "drawdown": -0.013878397216131932
+    },
+    {
+      "ts": 1735845299999,
+      "cash": 9872.987999031684,
+      "holdings_value": 0.0,
+      "equity": 9872.987999031684,
+      "drawdown": -0.013878397216131932
+    },
+    {
+      "ts": 1735846199999,
+      "cash": 9872.987999031684,
+      "holdings_value": 0.0,
+      "equity": 9872.987999031684,
+      "drawdown": -0.013878397216131932
+    },
+    {
+      "ts": 1735847099999,
+      "cash": 9872.987999031684,
+      "holdings_value": 0.0,
+      "equity": 9872.987999031684,
+      "drawdown": -0.013878397216131932
+    },
+    {
+      "ts": 1735847999999,
+      "cash": 9872.987999031684,
+      "holdings_value": 0.0,
+      "equity": 9872.987999031684,
+      "drawdown": -0.013878397216131932
+    },
+    {
+      "ts": 1735848899999,
+      "cash": 9872.987999031684,
+      "holdings_value": 0.0,
+      "equity": 9872.987999031684,
+      "drawdown": -0.013878397216131932
+    },
+    {
+      "ts": 1735849799999,
+      "cash": 9872.987999031684,
+      "holdings_value": 0.0,
+      "equity": 9872.987999031684,
+      "drawdown": -0.013878397216131932
+    },
+    {
+      "ts": 1735850699999,
+      "cash": 9872.987999031684,
+      "holdings_value": 0.0,
+      "equity": 9872.987999031684,
+      "drawdown": -0.013878397216131932
+    },
+    {
+      "ts": 1735851599999,
+      "cash": 9872.987999031684,
+      "holdings_value": 0.0,
+      "equity": 9872.987999031684,
+      "drawdown": -0.013878397216131932
+    },
+    {
+      "ts": 1735852499999,
+      "cash": 9872.987999031684,
+      "holdings_value": 0.0,
+      "equity": 9872.987999031684,
+      "drawdown": -0.013878397216131932
+    },
+    {
+      "ts": 1735853399999,
+      "cash": 9872.987999031684,
+      "holdings_value": 0.0,
+      "equity": 9872.987999031684,
+      "drawdown": -0.013878397216131932
+    },
+    {
+      "ts": 1735854299999,
+      "cash": 9872.987999031684,
+      "holdings_value": 0.0,
+      "equity": 9872.987999031684,
+      "drawdown": -0.013878397216131932
+    },
+    {
+      "ts": 1735855199999,
+      "cash": 9872.987999031684,
+      "holdings_value": 0.0,
+      "equity": 9872.987999031684,
+      "drawdown": -0.013878397216131932
+    },
+    {
+      "ts": 1735856099999,
+      "cash": 9872.987999031684,
+      "holdings_value": 0.0,
+      "equity": 9872.987999031684,
+      "drawdown": -0.013878397216131932
+    },
+    {
+      "ts": 1735856999999,
+      "cash": 9872.987999031684,
+      "holdings_value": 0.0,
+      "equity": 9872.987999031684,
+      "drawdown": -0.013878397216131932
+    },
+    {
+      "ts": 1735857899999,
+      "cash": 9872.987999031684,
+      "holdings_value": 0.0,
+      "equity": 9872.987999031684,
+      "drawdown": -0.013878397216131932
+    },
+    {
+      "ts": 1735858799999,
+      "cash": 9872.987999031684,
+      "holdings_value": 0.0,
+      "equity": 9872.987999031684,
+      "drawdown": -0.013878397216131932
+    },
+    {
+      "ts": 1735859699999,
+      "cash": 9872.987999031684,
+      "holdings_value": 0.0,
+      "equity": 9872.987999031684,
+      "drawdown": -0.013878397216131932
+    },
+    {
+      "ts": 1735860599999,
+      "cash": 9872.987999031684,
+      "holdings_value": 0.0,
+      "equity": 9872.987999031684,
+      "drawdown": -0.013878397216131932
+    },
+    {
+      "ts": 1735861499999,
+      "cash": 9872.987999031684,
+      "holdings_value": 0.0,
+      "equity": 9872.987999031684,
+      "drawdown": -0.013878397216131932
+    },
+    {
+      "ts": 1735862399999,
+      "cash": 9872.987999031684,
+      "holdings_value": 0.0,
+      "equity": 9872.987999031684,
+      "drawdown": -0.013878397216131932
+    },
+    {
+      "ts": 1735863299999,
+      "cash": 9872.987999031684,
+      "holdings_value": 0.0,
+      "equity": 9872.987999031684,
+      "drawdown": -0.013878397216131932
+    },
+    {
+      "ts": 1735864199999,
+      "cash": 9872.987999031684,
+      "holdings_value": 0.0,
+      "equity": 9872.987999031684,
+      "drawdown": -0.013878397216131932
+    },
+    {
+      "ts": 1735865099999,
+      "cash": 9872.987999031684,
+      "holdings_value": 0.0,
+      "equity": 9872.987999031684,
+      "drawdown": -0.013878397216131932
+    },
+    {
+      "ts": 1735865999999,
+      "cash": 9872.987999031684,
+      "holdings_value": 0.0,
+      "equity": 9872.987999031684,
+      "drawdown": -0.013878397216131932
+    },
+    {
+      "ts": 1735866899999,
+      "cash": 9872.987999031684,
+      "holdings_value": 0.0,
+      "equity": 9872.987999031684,
+      "drawdown": -0.013878397216131932
+    },
+    {
+      "ts": 1735867799999,
+      "cash": 9872.987999031684,
+      "holdings_value": 0.0,
+      "equity": 9872.987999031684,
+      "drawdown": -0.013878397216131932
+    },
+    {
+      "ts": 1735868699999,
+      "cash": 9872.987999031684,
+      "holdings_value": 0.0,
+      "equity": 9872.987999031684,
+      "drawdown": -0.013878397216131932
+    },
+    {
+      "ts": 1735869599999,
+      "cash": 9872.987999031684,
+      "holdings_value": 0.0,
+      "equity": 9872.987999031684,
+      "drawdown": -0.013878397216131932
+    }
+  ],
+  "unfilled_signals": [],
+  "extra": {
+    "audit_events": 6,
+    "output_dir": "artifacts\\paper",
+    "orders": [
+      {
+        "id": "O000001",
+        "ts": 1735757099999,
+        "symbol": "ETH/USDT",
+        "side": "BUY",
+        "qty": 4.650364826546068,
+        "reason": "lower band + RSI oversold",
+        "strategy": "bb_rsi_reversion"
+      },
+      {
+        "id": "O000002",
+        "ts": 1735777799999,
+        "symbol": "ETH/USDT",
+        "side": "SELL",
+        "qty": 4.650364826546068,
+        "reason": "mean reverted / RSI recovered",
+        "strategy": "bb_rsi_reversion"
+      },
+      {
+        "id": "O000003",
+        "ts": 1735781399999,
+        "symbol": "BTC/USDT",
+        "side": "BUY",
+        "qty": 0.30105801939557847,
+        "reason": "lower band + RSI oversold",
+        "strategy": "bb_rsi_reversion"
+      },
+      {
+        "id": "O000004",
+        "ts": 1735793999999,
+        "symbol": "BTC/USDT",
+        "side": "SELL",
+        "qty": 0.3010580193955784,
+        "reason": "mean reverted / RSI recovered",
+        "strategy": "bb_rsi_reversion"
+      }
+    ]
+  },
+  "research": {},
+  "breakdown": {
+    "by_day": {
+      "2025-01-02": {
+        "trade_count": 2,
+        "net_pnl": -127.012001,
+        "gross_pnl": -91.34869,
+        "fees": 35.663311,
+        "wins": 1,
+        "losses": 1
+      }
+    },
+    "by_week": {
+      "2025-W01": {
+        "trade_count": 2,
+        "net_pnl": -127.012001,
+        "gross_pnl": -91.34869,
+        "fees": 35.663311,
+        "wins": 1,
+        "losses": 1
+      }
+    },
+    "by_month": {
+      "2025-01": {
+        "trade_count": 2,
+        "net_pnl": -127.012001,
+        "gross_pnl": -91.34869,
+        "fees": 35.663311,
+        "wins": 1,
+        "losses": 1
+      }
+    },
+    "by_direction": {
+      "LONG": {
+        "trade_count": 2,
+        "net_pnl": -127.012001,
+        "gross_pnl": -91.34869,
+        "fees": 35.663311,
+        "wins": 1,
+        "losses": 1
+      }
+    },
+    "by_symbol": {
+      "BTC/USDT": {
+        "trade_count": 1,
+        "net_pnl": 29.438329,
+        "gross_pnl": 47.219252,
+        "fees": 17.780924,
+        "wins": 1,
+        "losses": 0
+      },
+      "ETH/USDT": {
+        "trade_count": 1,
+        "net_pnl": -156.45033,
+        "gross_pnl": -138.567942,
+        "fees": 17.882388,
+        "wins": 0,
+        "losses": 1
+      }
+    },
+    "total_net_pnl": -127.012001,
+    "trade_count": 2
+  },
+  "disclaimer": "免责声明：以上内容基于公开数据和量化分析，仅供参考，不构成投资建议。市场有风险，投资需谨慎。任何投资决策应结合个人风险承受能力、资金状况和投资目标独立判断，必要时咨询持牌专业机构。过往表现不预示未来收益。"
+}

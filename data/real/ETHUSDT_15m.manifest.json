@@ -1,0 +1,28 @@
+{
+  "source": "binance-public-archive",
+  "symbol": "ETH/USDT",
+  "exchange_symbol": "ETHUSDT",
+  "interval": "15m",
+  "months": [
+    "2025-01"
+  ],
+  "provenance": [
+    {
+      "month": "2025-01",
+      "file": "ETHUSDT-15m-2025-01.zip",
+      "sha256": "84bad649817269f4e97b6c567c5dd177a4e1d21921ce216798406bf5e2dc39bd",
+      "rows": "2976"
+    }
+  ],
+  "rows": 2976,
+  "rejected_rows": 0,
+  "missing_bars_estimated": 0,
+  "timestamp_units_detected": [
+    "us"
+  ],
+  "timestamp_output_unit": "milliseconds",
+  "first_open_time": 1735689600000,
+  "last_open_time": 1738367100000,
+  "timezone": "UTC",
+  "imported_at_utc": "2026-11-29T11:04:53.924708+00:00"
+}

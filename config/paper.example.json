@@ -1,0 +1,54 @@
+{
+  "run": {
+    "mode": "paper",
+    "symbols": ["BTC/USDT", "ETH/USDT"],
+    "interval": "15m",
+    "start": "2025-01-01T00:00:00Z",
+    "end": null,
+    "output_dir": "artifacts/paper"
+  },
+  "data": {
+    "source": "synthetic",
+    "path": null,
+    "seed": 7,
+    "bars": 1000,
+    "start_price": 30000.0,
+    "annual_drift": 0.08,
+    "annual_vol": 0.50,
+    "symbol_overrides": {
+      "ETH/USDT": {"start_price": 2000.0, "annual_vol": 0.65}
+    },
+    "online": {
+      "host": "data-api.binance.vision",
+      "path": "/api/v3/klines",
+      "timeout": 10,
+      "max_retries": 3
+    }
+  },
+  "strategy": {
+    "name": "bb_rsi_reversion",
+    "params": {"period": 20, "k": 2.0, "rsi_period": 14, "rsi_oversold": 32.0, "rsi_exit": 55.0, "weight": 0.90}
+  },
+  "cost": {
+    "initial_cash": 10000.0,
+    "fee_taker_bps": 10.0,
+    "fee_maker_bps": 10.0,
+    "slippage_bps": 5.0,
+    "min_notional": 10.0,
+    "max_position_weight": 0.95,
+    "allow_short": false,
+    "fill_price": "next_open"
+  },
+  "research": {
+    "walkforward": {"enabled": false, "train_bars": 300, "oos_bars": 100, "purge_bars": 10, "embargo_bars": 10},
+    "param_grid": {},
+    "cost_stress": {"enabled": false, "multipliers": [0.5, 1.0, 2.0, 4.0]}
+  },
+  "paper": {
+    "mode": "replay",
+    "poll_seconds": 60,
+    "max_bars": 200,
+    "speed": 0.0,
+    "output_dir": "artifacts/paper"
+  }
+}

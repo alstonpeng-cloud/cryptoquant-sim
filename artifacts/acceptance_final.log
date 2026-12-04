@@ -1,0 +1,33 @@
+==============================================================================
+  PRD 代码验收 轮次 #5 | 基准 docs/PRD.md | 共 25 项检查
+==============================================================================
+  [PASS] F-01  数据层三源 + 质量校验                   0.0s  PASS synthetic feed: 60 bars, synthetic=True, validation OK
+  [PASS] F-02  事件驱动回测引擎 / 确定性 / 性能            6.9s  PASS two identical runs: metrics/fills/signals byte-identical
+  [PASS] F-03  撮合与成本模型                        0.0s  PASS next-open ref=100.00, buy fill=100.0500 (5bps slip)
+  [PASS] F-04  组合仓位与权益曲线                      0.0s  PASS equity = cash + holdings holds on all 400 bars
+  [PASS] F-05  绩效指标可独立复算                      0.0s  PASS all 15 metrics present: 15
+  [PASS] F-06  防前视偏差（红线）                      1.8s  PASS truncate replay at bar 200: signal prefix identical (200 signals)
+  [PASS] F-07  策略库 >= 3 个                     0.1s  PASS registry has 3 strategies
+  [PASS] F-08  Walk-forward 样本外               0.1s  PASS split_folds: 2 rolling folds with purge=20/embargo=10
+  [PASS] F-09  实盘信号模拟 paper                   1.9s  PASS CLI paper --replay: 80 signal rows (40 steps x 2 symbols)
+  [PASS] F-10  零真实交易安全锁                       0.5s  PASS static AST scan of all .py files: 0 violations
+  [PASS] F-11  CLI 五子命令                      10.7s  PASS --help for 5 subcommands: {'backtest': 0, 'paper': 0, 'validate': 0, 'list-strategi
+  [PASS] F-12  配置与五类报告产物                      1.3s  PASS CLI backtest wrote 5/5 artifacts
+  [PASS] F-13  自动化测试 >= 25 且全通过              25.4s  PASS unittest discover: Ran 169 tests, result=OK
+  [PASS] F-14  回测 <-> paper 信号一致性             5.2s  PASS shared 300-bar / 2-symbol CSV generated for both modes
+  [PASS] F-15  验收与返工机制                        0.0s  PASS PRD defines all 15 P0 requirements (missing=[])
+  [PASS] N-01  零第三方运行时依赖                      1.1s  PASS python -S -m quantbt.cli --help works (no site-packages)
+  [PASS] N-02  确定性                            2.9s  PASS two independent CLI runs produce byte-identical result.json (excluding generated_at
+  [PASS] N-03  性能 10万x2 < 30s                 0.0s  measured in F-02 on 200000 bars (100k x 2 symbols): 5.78s
+  [PASS] N-04  安全：零下单/零密钥                     0.0s  static AST scan violations = 0
+  [PASS] N-05  可追溯元信息                         0.0s  report meta keys present: 8/8
+  [PASS] N-06  全链路 UTC                        0.0s  UTC=2024-01-01 00:00:00 UTC / Beijing=2024-01-01 08:00:00 UTC+8
+  [PASS] N-07  分层与可读性                         0.0s  imported 11 modules without circular-import errors
+  [PASS] N-08  免责声明                           0.0s  report.md disclaimer=present
+  [PASS] F-18  多策略组合（加权/投票 + 相关性）             1.7s  PASS portfolio: 2 components + combined metrics + correlation=0.288563
+  [PASS] F-20  交易明细分解（日/周/月、多空、标的）            0.0s  PASS breakdown: 4 trades, all 5 bucket dimensions sum to total_net_pnl=-718.45887
+------------------------------------------------------------------------------
+  P0: 19/19 PASS | 总耗时 59.7s | 结论：验收通过
+  报告 -> docs/ACCEPTANCE.md
+  返工清单 -> artifacts/rework_list.md
+==============================================================================
